@@ -40,18 +40,16 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.ge
 document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=ic(el.dataset.icon));
 
 const CAT_META={
- "전기·조명":{icon:"bulb",img:"catElec",desc:"전구, 조명, 콘센트, 스위치"},
- "수도·배관":{icon:"faucet",img:"catWater",desc:"수도꼭지, 변기, 세면대, 샤워"},
- "문·잠금장치":{icon:"door",img:"catDoor",desc:"문, 문손잡이, 경첩, 도어클로저"},
- "벽·바닥·마감":{icon:"roller",img:"catWall",desc:"벽 보수, 바닥, 실리콘"},
- "주방·생활":{icon:"pot",img:"catKitchen",desc:"싱크대, 렌지후드, 서랍"},
- "설치·기타":{icon:"gear",img:"catInstall",desc:"선반 설치, 안전바, 기타 수리"}
+ "전기·조명":{icon:"bulb",img:"catPhotoElec",desc:"전구, 조명, 콘센트, 스위치"},
+ "수도·배관":{icon:"faucet",img:"catPhotoWater",desc:"수도꼭지, 변기, 세면대, 샤워"},
+ "문·잠금장치":{icon:"door",img:"catPhotoDoor",desc:"문, 문손잡이, 경첩, 도어클로저"},
+ "벽·바닥·마감":{icon:"roller",img:"catPhotoWall",desc:"벽 보수, 바닥, 실리콘"},
+ "주방·생활":{icon:"pot",img:"catPhotoKitchen",desc:"싱크대, 렌지후드, 서랍"},
+ "설치·기타":{icon:"gear",img:"catPhotoInstall",desc:"선반 설치, 안전바, 기타 수리"}
 };
-const catImg=(c,cls="catimg")=>`<span class="caticon ${cls}" aria-hidden="true">${ic(CAT_META[c].icon)}</span>`;
-const ITEM_IMG={"bulb":"thumbBulb","basin":"thumbBasin","shower-head-hose":"thumbShower","hinge":"thumbHinge","shower-faucet":"thumbFaucet","sink-faucet":"thumbFaucet","basin-faucet":"thumbFaucet","door-handle":"thumbHandle"};
-const thumb=it=>ITEM_IMG[it.id]
- ?`<img class="thumb" src="${ASSETS[ITEM_IMG[it.id]]}" alt="${esc(it.name)}">`
- :`<span class="thumbic">${ic(CAT_META[it.cat].icon)}</span>`;
+const catImg=(c,cls="catimg")=>`<img class="catphoto ${cls}" src="${ASSETS[CAT_META[c].img]}" alt="${esc(c)} 실사">`;
+const ITEM_IMG={"bulb":"item_bulb","living-light":"item_living-light","room-light":"item_room-light","kitchen-light":"item_kitchen-light","sensor-light":"item_sensor-light","downlight":"item_downlight","switch":"item_switch","outlet":"item_outlet","entrance-light":"item_entrance-light","toilet":"item_toilet","basin":"item_basin","shower-head-hose":"item_shower-head-hose","shower-faucet":"item_shower-faucet","basin-faucet":"item_basin-faucet","bidet":"item_bidet","door-handle":"item_door-handle","door-leaf":"item_door-leaf","bath-door":"item_bath-door","door-closer":"item_door-closer","door-packing":"item_door-packing","hinge":"item_hinge","wall-hole":"item_wall-hole","ceiling-repair":"item_ceiling-repair","silicone":"item_silicone","floor-silicone":"item_floor-silicone","sink-faucet":"item_sink-faucet","hood":"item_hood","drawer-rail":"item_drawer-rail","tv-bracket":"item_tv-bracket","safety-handle":"item_safety-handle","drying-rack":"item_drying-rack","anti-tip":"item_anti-tip","smoke-detector":"item_smoke-detector"};
+const thumb=it=>`<img class="thumb" src="${ASSETS[ITEM_IMG[it.id]]}" alt="${esc(it.name)} 실사 사진" loading="lazy">`;
 const vat=n=>Math.round(n*1.1);
 const head=(title,sub,char=true)=>`<div class="pagehead"><h1><a class="back" href="#/" aria-label="뒤로">‹</a>${title}</h1><p>${sub}</p>${char?`<img class="char" src="${ASSETS.char2}" alt="팡맨 캐릭터">`:""}</div>`;
 
@@ -258,7 +256,7 @@ function prices(cat){
  <span class="infopill">ⓘ 부가세·자재비 별도 안내</span>
  <p style="margin:0">아래 가격은 작업 단위 공급가 기준이며, 자재비는 품목과 규격에 따라 별도 안내됩니다.
  표시 가격에 출장비 ${won(TRAVEL_FEE)}이 포함되어 있어요.</p>
- ${list.map(itemCard).join("")||'<div class="empty">해당 품목이 없습니다.</div>'}
+ <div class="itemgrid">${list.map(itemCard).join("")||'<div class="empty">해당 품목이 없습니다.</div>'}</div>
  <div class="noticebar">${ic("shield")}<div><b>안내</b>
  <p>표시 가격은 단위 공급가 기준입니다. 부가세·자재비는 별도로 안내됩니다.
  현장 상태와 규격에 따라 추가 작업이 필요할 수 있으며, 추가 비용은 승인 후 진행합니다.</p></div></div>`;
@@ -276,9 +274,9 @@ function searchPage(q){
   <button class="btn" type="submit">검색</button></form>
  ${results?`<h2 class="sec-title">“${esc(q)}” 검색 결과 ${results.length}건</h2>
    ${related.length?`<p class="related-row"><b>연관검색어</b> ${related.map(r=>`<a class="chip" href="${r.href}">${esc(r.label)}</a>`).join("")}</p>`:""}
-   ${results.map(itemCard).join("")||`<div class="empty">“${esc(q)}” 검색 결과가 없습니다.<br>
+   <div class="itemgrid">${results.map(itemCard).join("")||`<div class="empty">“${esc(q)}” 검색 결과가 없습니다.<br>
      다른 말로 검색해 보세요. 예: 수도꼭지, 변기, 문손잡이, 전등<br>
-     <a class="btn ghost" href="#/prices" style="margin-top:14px">카테고리에서 찾기</a></div>`}`
+     <a class="btn ghost" href="#/prices" style="margin-top:14px">카테고리에서 찾기</a></div>`}</div>`
  :`
  <h2 class="sec-title">최근 검색어</h2>
  ${recent.length?recent.map(r=>`<a class="chip" href="#/search/${encodeURIComponent(r)}">${esc(r)}</a>`).join("")
@@ -286,7 +284,7 @@ function searchPage(q){
  <h2 class="sec-title">인기 품목</h2>
  <div class="rank">${popular.map((it,i)=>`
   <a href="#/item/${it.id}"><span class="no">${i+1}</span>
-  <span class="circle">${catImg(it.cat,"catimg-lg")}</span>
+  <img class="rank-thumb" src="${ASSETS[ITEM_IMG[it.id]]}" alt="${esc(it.name)} 실사 사진">
   <span><b>${esc(it.name)}</b><span>${esc(it.cat)} · ${won(it.price)}부터</span></span>
   <span class="chev">›</span></a>`).join("")}</div>
  <h2 class="sec-title">카테고리</h2>
@@ -356,15 +354,14 @@ const AS_12 = ["toilet","basin","shower-head-hose","shower-faucet","basin-faucet
 function itemDetail(id){
  const it=ITEMS.find(i=>i.id===id);
  if(!it){app.innerHTML='<div class="empty">품목을 찾을 수 없습니다.</div>';return;}
- const hero=it.id==="shower-faucet"?ASSETS.faucet:(ITEM_IMG[it.id]?ASSETS[ITEM_IMG[it.id]]:null);
+ const hero=ASSETS[ITEM_IMG[it.id]];
  const guide=DETAIL_GUIDE[it.cat]||{check:[],caution:""};
  const steps=DETAIL_STEPS[it.id]||[it.desc,"작업 전후 사진 제공"];
  const asMonths=AS_12.includes(it.id)?12:6;
  const related=ITEMS.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4);
  app.innerHTML=`
  <div class="pagehead"><h1><a class="back" href="#/prices/${encodeURIComponent(it.cat)}">‹</a>품목 상세</h1></div>
- ${hero?`<img class="detail-hero" src="${hero}" alt="${esc(it.name)}">`
-       :`<div class="detail-hero" style="display:flex;align-items:center;justify-content:center;min-height:240px">${ic(CAT_META[it.cat].icon)}</div>`}
+ <img class="detail-hero" src="${hero}" alt="${esc(it.name)} 실사 사진">
  <p style="margin:18px 0 4px;color:var(--muted);font-weight:700">${esc(it.cat)} &gt; ${esc(it.name)}</p>
  <h2 style="font-size:32px;color:var(--navy);margin:0">${esc(it.name)}</h2>
  <p style="margin:10px 0 0;color:var(--muted);line-height:1.6">${esc(it.desc)}. 작업 전에 가격을 먼저 안내하고, 추가 비용이 생기면 승인받은 뒤에만 진행합니다.</p>
@@ -418,7 +415,7 @@ function itemDetail(id){
  </div>
  ${related.length?`<h2 class="sec-title" style="font-size:24px">같은 카테고리 다른 품목</h2>
  <div class="card" style="padding:6px 18px">${related.map(r=>`
-  <a class="related-row" href="#/item/${r.id}"><span>${esc(r.name)}<small>${esc(r.unit)}</small></span>
+  <a class="related-row" href="#/item/${r.id}"><img class="related-thumb" src="${ASSETS[ITEM_IMG[r.id]]}" alt="${esc(r.name)} 실사 사진"><span>${esc(r.name)}<small>${esc(r.unit)}</small></span>
   <b>${won(r.price)}<small>공급가</small></b><span class="chev">›</span></a>`).join("")}</div>`:""}
  <div class="ctarow"><button class="fav" id="fav">♡<br>찜하기</button>
  <button class="btn" id="add">요청하기 &gt;</button></div>`;
