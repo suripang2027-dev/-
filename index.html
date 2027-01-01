@@ -9,24 +9,29 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="logo" href="#/"><span class="logo-roof">ㅅ</span>수리<span class="logo-pang">팡</span><small>Suripang</small></a>
+  <a class="logo" href="#/"><img id="logoImg" alt="수리팡 Suripang"></a>
   <nav class="topnav">
-    <a href="#/prices">가격표</a><a href="#/company">회사소개</a><a href="#/inquiry">문의</a>
+    <a href="#/prices">가격표 정찰제</a>
+    <a href="#/request">수리 서비스</a>
+    <a href="#/prices">묶음수리</a>
+    <a href="#/company">수리팡 안내</a>
   </nav>
+  <div class="auth"><a href="#/my">로그인</a><a class="join" href="#/my">회원가입</a></div>
 </header>
 <main id="app" aria-live="polite"></main>
 <footer class="footer">
+  <div class="foot-links"><a href="#/policy">이용약관</a><span>|</span><a href="#/policy">개인정보처리방침</a><span>|</span><a href="#/inquiry">고객센터</a><span>|</span><a href="#/company">회사소개</a></div>
   <p class="footer-slogan">일상의 문제를 더 나은 방법으로 해결한다.</p>
   <p>수리팡 · suripang.com</p>
   <p class="footer-note">사업자 정보·통신판매업 신고번호는 확정 후 이곳에 표시합니다.</p>
-  <p><a href="#/policy">이용 안내</a> · <a href="#/company">회사소개</a> · <a href="#/inquiry">문의</a></p>
 </footer>
 <nav class="bottomnav">
-  <a href="#/" data-nav="home">홈</a>
-  <a href="#/requests" data-nav="requests">내 요청</a>
-  <a href="#/inquiry" data-nav="inquiry">문의</a>
-  <a href="#/my" data-nav="my">내 정보</a>
+  <a href="#/" data-nav="home"><span data-icon="home"></span>홈</a>
+  <a href="#/requests" data-nav="requests"><span data-icon="clip"></span>내 요청</a>
+  <a href="#/inquiry" data-nav="inquiry"><span data-icon="chat"></span>문의</a>
+  <a href="#/my" data-nav="my"><span data-icon="user"></span>내 정보</a>
 </nav>
+<script src="assets.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
