@@ -607,3 +607,57 @@ textarea,input[type=text],input[type=tel],select{border-color:#b9d2ef}
  .price-main .amt .vat{font-size:21px}
  .vatpill{font-size:12px;padding:4px 8px}
 }
+
+/* ===== 하늘 파랑 → 네이비·주황 톤 (v4-20270101-12) =====
+   진단: 배경·히어로·묶음 배너·사진 밴드가 하늘색 위주라 최종 로고
+   (네이비 본체 + 주황 ㅅ 지붕)와 이질감이 있었음.
+   하늘색 면을 크림·주황 틴트로 바꾸고, 묶음 배너는 네이비 면으로
+   바꿔 로고 색과 맞췄음. 구성·문구·기능 변경 없음. */
+:root{--navy:#0a2f66;--navy2:#06224d;--orange:#f96d00;--orange2:#ff9500;--ink:#12294d;--muted:#5a6b84;--line:#eeddc6}
+body{background:linear-gradient(180deg,#fff1de 0,#fffaf3 380px,#fdf0dd 100%)}
+.topbar{background:rgba(255,253,249,.97);border-bottom:2px solid #f3ddba;box-shadow:0 4px 18px rgba(10,47,102,.08)}
+.hero{background:linear-gradient(112deg,#fff6e8 18%,#ffe7c7 58%,#ffd9ab);box-shadow:0 16px 36px rgba(10,47,102,.16)}
+.hero:before{background:rgba(249,109,0,.20)}
+.hero .slogan{color:#e05e00}
+.hero h1{color:var(--navy2)}
+.searchpill{border:2px solid #f5c98f;box-shadow:0 10px 26px rgba(10,47,102,.16)}
+.btn.navy{background:linear-gradient(90deg,#0a2f66,#12407f);box-shadow:0 8px 20px rgba(10,47,102,.32)}
+.catbar,.card,.item,.catrow,.trust .card,.review,.rank,.catgrid a,.faq,.reqcard,.step,.empty{border:1.5px solid #eeddc6;box-shadow:0 10px 26px rgba(10,47,102,.11)}
+.catbar a+a{border-left:1.5px solid #f3e3cb}
+.bundle{background:linear-gradient(100deg,#06224d,#0a2f66 58%,#12407f);box-shadow:0 14px 32px rgba(6,34,77,.34)}
+.bundle h2{color:#fff}
+.bundle h2 .o,.bundle p .o{color:#ffb25e}
+.bundle p{color:#e8eef7}
+.bundle .btn.navy{background:linear-gradient(90deg,#f96d00,#ff9500);color:#fff;box-shadow:0 8px 20px rgba(249,109,0,.42)}
+.trust .badge{background:#e9edf5}
+.trust .badge.orange{background:#ffd9ae}
+.trust .badge.navy{background:#0a2f66}
+.photoband{background:linear-gradient(100deg,#fff1de,#ffe0b8);box-shadow:0 14px 32px rgba(10,47,102,.14)}
+.photoband .tag{background:#0a2f66;color:#fff}
+.checkrow{border:1.5px solid #eeddc6}
+.review .ava{background:#ffd9ae;color:#8a4a00}
+.ex{background:#fff1de;color:#7a5a33}
+.noticebar,.warnbar,.totalbar{background:#fff0dd;border:1.5px solid #f5c98f}
+.infopill,.chip{border-color:#f0d3a8}
+.tabs{background:#fdeeda}
+.caticon,.menurow .circle,.catrow .circle,.rank .circle{background:#ffedd6}
+.chev{color:var(--orange)}
+.opt{border-color:#eeddc6}
+.opt.on{background:#fff3e4;border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.datebtn,.pay{border-color:#eeddc6}
+.photos label{border-color:#f0b26e;background:#fff7ec}
+textarea,input[type=text],input[type=tel],select{border-color:#eeddc6}
+.navybanner,.video{background:linear-gradient(100deg,#06224d,#12407f)}
+.suggest{border-color:#eeddc6;box-shadow:0 18px 44px rgba(10,47,102,.20)}
+.suggest-row:hover,.suggest-row.on{background:#fff3e4}
+.footer{color:#5a6b84}
+.foot-links{border-top:2px solid #f3ddba}
+.detail-wrap .pricecard{border:2px solid #f5c98f}
+.price-unit{border-right:1.5px solid #f3e3cb}
+.detail-meta{border-top:1.5px solid #f3e3cb}
+.detail-meta>div+div{border-left:1.5px solid #f3e3cb}
+.detail-cta{border:1.5px solid #eeddc6;box-shadow:0 16px 36px rgba(10,47,102,.20)}
+@media(min-width:761px){
+ body{background:linear-gradient(180deg,#ffe7c7 0,#fff6e8 340px,#fdf0dd 100%)}
+ .sec-title{color:#06224d}
+}
