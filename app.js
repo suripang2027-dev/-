@@ -20,6 +20,8 @@ const P={
  camera:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7L10 4h4l1.5 3"/>',
  check:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
  won:'<path d="M4 6l2.5 12L12 9l5.5 9L20 6M5.5 10h13M6.5 13.5h11"/>',
+ checkTrust:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ cameraTrust:'<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><circle cx="12" cy="13.5" r="3.2"/><path d="M8.8 7.5L10.2 5h3.6l1.4 2.5"/>',
  home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
  clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9.5 11h5M9.5 15h5"/>',
  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
@@ -208,9 +210,9 @@ function home(){
   <a class="btn navy" href="#/prices">자세히 보기 &gt;</a><img class="bundle-house" src="${ASSETS.house}" alt="집"></section>
  <h2 class="sec-title">수리팡이 지키는 세 가지</h2>
  <section class="trust">
-  <div class="card"><div class="badge navy">${ic("won")}</div><b>가격 사전안내</b><p>견적 전 가격을 미리<br>알려드려요</p></div>
-  <div class="card"><div class="badge orange">${ic("check")}</div><b>승인 후 진행</b><p>승인 없이는 추가<br>비용이 없어요</p></div>
-  <div class="card"><div class="badge">${ic("camera")}</div><b>작업 전후 사진</b><p>사진으로 남겨요</p></div>
+  <div class="card"><div class="badge navy"><span class="wonmark" aria-hidden="true">₩</span></div><b>가격 사전안내</b><p>견적 전 가격을 미리<br>알려드려요</p></div>
+  <div class="card"><div class="badge orange">${ic("checkTrust")}</div><b>승인 후 진행</b><p>승인 없이는 추가<br>비용이 없어요</p></div>
+  <div class="card"><div class="badge">${ic("cameraTrust")}</div><b>작업 전후 사진</b><p>사진으로 남겨요</p></div>
  </section>
  <section class="photoband"><img src="${ASSETS.work2}" alt="방문 손잡이를 수리하는 팡맨">
   <div class="txt"><span class="tag">작업 전후 사진</span>
@@ -577,9 +579,9 @@ function company(){
  정해진 가격과 투명한 승인 절차로 고객과 팡맨 모두에게 공정한 구조를 만듭니다.</p>
  <h2 class="sec-title">우리가 지키는 세 가지</h2>
  <section class="trust">
-  <div class="card"><div class="badge navy">${ic("won")}</div><b>가격 사전안내</b><p>맡기기 전에 품목별 가격을 먼저 안내합니다.</p></div>
-  <div class="card"><div class="badge orange">${ic("check")}</div><b>승인 후 진행</b><p>추가 작업은 먼저 알리고 승인 뒤에만 진행합니다.</p></div>
-  <div class="card"><div class="badge">${ic("camera")}</div><b>작업 전후 사진</b><p>작업 결과를 사진으로 확인할 수 있습니다.</p></div>
+  <div class="card"><div class="badge navy"><span class="wonmark" aria-hidden="true">₩</span></div><b>가격 사전안내</b><p>맡기기 전에 품목별 가격을 먼저 안내합니다.</p></div>
+  <div class="card"><div class="badge orange">${ic("checkTrust")}</div><b>승인 후 진행</b><p>추가 작업은 먼저 알리고 승인 뒤에만 진행합니다.</p></div>
+  <div class="card"><div class="badge">${ic("cameraTrust")}</div><b>작업 전후 사진</b><p>작업 결과를 사진으로 확인할 수 있습니다.</p></div>
  </section>
  <h2 class="sec-title">공정 · 정직 · 살핌</h2>
  <p style="line-height:1.7;font-size:17px">수리에서 생활지원과 돌봄까지, 이웃의 일상을 살피는 방향으로 나아갑니다.</p>
