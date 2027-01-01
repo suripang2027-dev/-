@@ -287,3 +287,133 @@ html,body{overflow-x:clip}
 @media(max-width:760px){
  .suggest{border-radius:18px}
 }
+
+/* ===== 전체 크기·비율 v4 재조정 (2027-01-01) ===== */
+/* 진단: 전 화면이 v4보다 15~20% 크게 잡혀 한 화면에 들어오는 정보량이 적었음.
+   제목·카드 높이·아이콘·여백을 v4 밀도로 축소. 구성·문구·기능은 변경 없음. */
+main{max-width:1080px}
+.topbar{padding:8px 28px}.logo img{height:48px}
+.hero{padding:38px 46px 34px}
+.hero:before{width:440px;height:440px;right:-90px;top:-150px;background:rgba(140,195,245,.25)}
+.hero .slogan{font-size:16px}
+.hero h1{font-size:56px}
+.hero .sub{font-size:20px;margin:14px 0 22px}
+.hero-char{right:48px;height:300px}
+.searchpill{max-width:600px}
+.catbar{margin-top:16px;padding:16px 8px}
+.catbar a{font-size:15px}.catbar .catimg{width:52px;height:52px}
+.bundle{margin-top:18px;padding:18px 26px}
+.bundle img.bundle-img{width:170px}
+.bundle h2{font-size:27px}.bundle p{font-size:16.5px}
+.sec-title{font-size:27px;margin:32px 0 14px}
+.trust .card{padding:22px 16px}.trust b{font-size:18px}
+.photoband{margin-top:22px}.photoband img{min-height:260px}
+.photoband .txt{padding:30px 34px}.photoband h2{font-size:34px}.photoband p{font-size:16px}
+.pagehead{padding:26px 4px 6px}.pagehead h1{font-size:32px}.pagehead .char{height:112px}
+.catlist{gap:12px;margin-top:16px}
+.catrow{padding:15px 22px;gap:16px}.catrow .catimg-lg{width:66px;height:66px}
+.catrow b{font-size:21px}.catrow span{font-size:14.5px}
+.item{padding:14px 20px;margin-top:12px}
+.item img.thumb,.item .thumbic{width:132px;height:100px}
+.item h3{font-size:21px}.item .price b{font-size:24px}
+.card{padding:18px}.step{padding:18px 20px;margin-top:14px}.step h2{font-size:19px}
+.opt{padding:14px;font-size:15.5px}.opt .catimg-sm{width:40px;height:40px}
+.rank a{padding:13px 0}.rank .no{font-size:26px}.rank .caticon{width:54px;height:54px}.rank b{font-size:18px}
+.catgrid a{padding:16px 8px}.catgrid .catimg-lg{width:58px;height:58px}
+.menurow{padding:15px 4px}.menurow .circle{width:50px;height:50px}.menurow b{font-size:17px}
+.footer{padding-bottom:48px}
+.detail-hero{max-height:340px}
+.pricecard .amt b{font-size:30px}
+.navybanner{padding:22px 26px}.navybanner h2{font-size:24px}.navybanner img{height:96px}
+.empty{padding:36px 20px}
+@media(max-width:760px){
+ .topbar{padding:6px 14px}.logo img{height:40px}
+ .auth{font-size:13.5px}
+ main{padding:0 14px 26px}
+ .hero{padding:20px 18px 18px;min-height:0}
+ .hero .slogan{font-size:13px;margin-bottom:6px}
+ .hero h1{font-size:34px;line-height:1.16;letter-spacing:-1.2px}
+ .hero .sub{font-size:14.5px;max-width:60%;margin:10px 0 16px}
+ .hero-char{height:168px;bottom:46px;right:0}
+ .searchpill{padding:4px 4px 4px 14px}
+ .searchpill input{font-size:14px}
+ .searchpill .btn{padding:10px 14px;font-size:13.5px}
+ .catbar{gap:9px;padding-top:12px;margin-top:0}
+ .catbar a{flex-direction:row;justify-content:flex-start;gap:10px;min-height:62px;padding:10px 12px;border-radius:16px;font-size:15px}
+ .catbar .catimg{width:42px;height:42px}
+ .catbar a:after{position:static;transform:none;margin-left:auto;font-size:20px}
+ .bundle{margin-top:14px;padding:16px;min-height:112px;gap:8px}
+ .bundle h2{font-size:20px;max-width:72%}
+ .bundle p{font-size:14px;max-width:64%}
+ .bundle .btn{padding:8px 16px;font-size:13.5px}
+ .bundle img.bundle-house{width:118px}
+ .sec-title{font-size:22px;margin:26px 0 12px}
+ .trust{gap:9px}.trust .card{padding:16px 6px;border-radius:16px}
+ .trust .badge{width:58px;height:44px;margin-bottom:9px}
+ .trust .wonmark{font-size:25px}
+ .trust .badge .ic{width:29px;height:29px}
+ .trust b{font-size:14.5px}.trust p{font-size:12.5px}
+ .photoband{margin-top:18px}.photoband img{min-height:180px}
+ .photoband .txt{padding:20px}.photoband h2{font-size:25px;margin:10px 0 8px}
+ .photoband p{font-size:15px;margin-bottom:14px}
+ .checkrow{padding:8px 14px;font-size:13px;gap:12px}
+ .review{padding:16px}
+ .pagehead{padding:18px 2px 4px;min-height:96px}
+ .pagehead h1{font-size:26px;margin-bottom:6px}
+ .pagehead .back{font-size:25px}
+ .pagehead p{font-size:14px;max-width:74%}
+ .pagehead .char{height:92px}
+ .catrow{min-height:82px;padding:12px 16px;gap:14px;border-radius:18px}
+ .catrow .catimg-lg{width:56px;height:56px}
+ .catrow b{font-size:18px}.catrow span{font-size:13.5px}
+ .chev{font-size:24px}
+ .noticebar{padding:14px 16px;margin-top:14px}
+ .chip{padding:6px 13px;font-size:14px}
+ .item{grid-template-columns:84px minmax(96px,1fr) auto;gap:11px;padding:11px 13px;margin-top:11px;border-radius:18px}
+ .item img.thumb,.item .thumbic{width:84px;height:80px;border-radius:14px}
+ .item h3{font-size:16.5px}.item .unit{font-size:13px}
+ .item .price b{font-size:18px}.vatpill{font-size:12.5px}
+ .detail-link{font-size:13px;margin-top:6px}
+ .detail-hero{max-height:280px}
+ .pricecard{padding:16px 18px}.pricecard .amt b{font-size:26px}.pricecard .amt .vat{font-size:21px}
+ .ctarow .btn{padding:14px;font-size:16px}.ctarow .fav{width:64px}
+ .card{padding:16px}
+ .step{padding:16px;margin-top:12px;border-radius:16px}
+ .step h2{font-size:17px;margin-bottom:11px}
+ .step h2 .num{width:25px;height:25px;font-size:14px}
+ .optgrid{gap:9px}.opt{padding:12px;font-size:14.5px;gap:8px;border-radius:12px}
+ .opt .catimg-sm{width:36px;height:36px}
+ textarea,input[type=text],input[type=tel],select{padding:12px;border-radius:12px}
+ .stepper{gap:18px;font-size:18px}.stepper button{width:40px;height:40px}
+ .photos{gap:8px}.photos label{min-height:78px;border-radius:12px}
+ .datebtn{padding:10px 2px}
+ .stickybar{padding:11px 2px;gap:11px}
+ .stickybar .amt b{font-size:19px}.stickybar .btn{padding:14px;font-size:16px}
+ .rank{padding:4px 18px}.rank a{padding:12px 0;gap:13px}
+ .rank .no{font-size:23px;width:28px}.rank .caticon{width:50px;height:50px}
+ .rank b{font-size:16.5px}.rank span{font-size:13px}
+ .catgrid{gap:9px}.catgrid a{padding:14px 6px;font-size:14.5px;border-radius:14px}
+ .catgrid .catimg-lg{width:52px;height:52px}
+ .navybanner{margin-top:16px;padding:20px}.navybanner h2{font-size:21px}.navybanner img{height:82px}
+ .tabs button{padding:11px;font-size:15px}
+ .reqcard{padding:16px 18px;margin-top:12px}
+ .empty{padding:32px 18px;margin-top:14px}
+ .faq{padding:2px 18px}.faq details{padding:13px 0}.faq p{margin-left:34px}
+ .menurow{padding:13px 2px;gap:14px}.menurow .circle{width:46px;height:46px}
+ .menurow b{font-size:16px}.menurow span{font-size:13px}
+ .totalbar{padding:16px 18px}.totalbar .amt{font-size:31px}
+ .paygrid{gap:9px}.pay{padding:15px 6px}
+ .video{padding:34px 22px}
+ .footer{padding:16px 16px 96px;font-size:13px}
+ .foot-logo img{height:38px}
+ .bottomnav{padding-top:6px}
+ .bottomnav a{font-size:11.5px}
+ .bottomnav .ic{width:22px;height:22px}
+}
+/* 비율 재조정 후속: 줄바꿈·캐릭터 가장자리 */
+.hero-char,.pagehead .char{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 88%,transparent 100%),linear-gradient(180deg,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 88%,transparent 100%),linear-gradient(180deg,#000 82%,transparent 100%);mask-composite:intersect}
+h1,h2,h3,.bundle p,.hero .sub{word-break:keep-all}
+@media(max-width:760px){
+ .hero .sub{font-size:14px;max-width:66%}
+ .bundle p{font-size:13.5px;max-width:62%}
+}
