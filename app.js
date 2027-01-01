@@ -1,4 +1,4 @@
-// 수리팡 웹앱 — final-screens-2026-12-31-v4.pdf 확정 화면 기준
+// 수리팡 웹앱 시연 — 기존 사이트(suripang.com) 구성 기준, 확정 카테고리 6개·단가 유지
 // 샘플 데이터(가짜 요청 횟수·팡맨 평점·결제 금액)는 확정 정책 기준으로 교정했다.
 const app=document.getElementById("app");
 document.getElementById("logoImg").src=ASSETS.logo;
@@ -204,7 +204,8 @@ function home(){
  <nav class="catbar">${CATEGORIES.map(c=>`<a href="#/prices/${encodeURIComponent(c)}">${catImg(c)}<span>${c}</span></a>`).join("")}</nav>
  <section class="bundle"><img class="bundle-img" src="${ASSETS.toolbox2}" alt="공구함">
   <div><h2>묶음수리 출장비는 <span class="o">한 번만!</span></h2>
-  <p>세 번째부터 시공비 <span class="o">할인</span>까지!</p></div>
+  <p>세 번째부터 시공비 <span class="o">할인</span>까지! 수리할 곳을 모아 두셨다가 한 번에 맡겨 보세요.</p>
+  <div class="bundle-steps"><span>첫 번째 작업</span><span>두 번째 작업</span><span>세 번째부터 시공비 할인까지!</span></div></div>
   <a class="btn navy" href="#/prices">자세히 보기 &gt;</a><img class="bundle-house" src="${ASSETS.house}" alt="집"></section>
  <h2 class="sec-title">수리팡이 지키는 세 가지</h2>
  <section class="trust">
@@ -212,21 +213,7 @@ function home(){
   <div class="card"><div class="badge orange">${ic("checkTrust")}</div><b>승인 후 진행</b><p>승인 없이는 추가<br>비용이 없어요</p></div>
   <div class="card"><div class="badge">${ic("cameraTrust")}</div><b>작업 전후 사진</b><p>사진으로 남겨요</p></div>
  </section>
- <section class="photoband"><img src="${ASSETS.work2}" alt="방문 손잡이를 수리하는 팡맨">
-  <div class="txt"><span class="tag">작업 전후 사진</span>
-  <h2>작업 전후 사진으로<br><span class="o">확인하세요</span></h2>
-  <p>수리 전부터 완료 후까지,<br>사진으로 남겨 직접 확인하세요.</p>
-  <div class="checkrow"><span>수리 전 상태</span><span>작업 과정</span><span>완료 후 모습</span></div></div>
- </section>
- <h2 class="sec-title">고객 후기 <span class="ex">예시</span></h2>
- <p style="color:var(--muted);margin-top:-8px">실제 후기가 쌓이면 이곳에 보여드립니다. 아래 후기는 예시입니다.</p>
- <section class="reviews">
-  ${[["싱크대 수도꼭지 교체했는데 가격을 미리 알 수 있어서 안심했어요. 작업도 깔끔했습니다!","김","김*현 님","수도·배관"],
-     ["현관 도어락 설치 후 사진으로 바로 확인할 수 있어 믿음이 갔어요. 친절하고 빨랐습니다!","이","이*연 님","문·잠금장치"],
-     ["방문 손잡이 교체했는데 가격을 미리 알 수 있어 안심했어요. 작업도 깔끔했습니다!","박","박*준 님","문·잠금장치"]]
-   .map(r=>`<article class="review"><div class="stars">★★★★★</div><p>${r[0]}</p>
-    <div class="who"><span class="ava">${r[1]}</span><span>${r[2]}<small>${r[3]}</small></span><span class="ex">예시</span></div></article>`).join("")}
- </section>`;
+`;
  const sf=document.getElementById("searchForm"),qi=document.getElementById("q");
  attachSuggest(sf,qi);
  sf.onsubmit=e=>{e.preventDefault();goSearch(qi.value);};
