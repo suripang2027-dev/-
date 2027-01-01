@@ -2,6 +2,7 @@
 // 샘플 데이터(가짜 요청 횟수·팡맨 평점·결제 금액)는 확정 정책 기준으로 교정했다.
 const app=document.getElementById("app");
 document.getElementById("logoImg").src=ASSETS.logo;
+document.getElementById("footLogo").src=ASSETS.logo;
 const esc=s=>String(s).replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
 const cart=()=>store("suripang-cart",[]);

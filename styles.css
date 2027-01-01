@@ -9,6 +9,13 @@ main{max-width:1120px;margin:0 auto;padding:0 20px 40px;min-height:70vh}
 .footer{max-width:1120px;margin:0 auto;padding:22px 20px 110px;color:var(--muted);font-size:14px}
 .foot-links{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;color:var(--ink);font-weight:600}
 .footer-slogan{font-weight:800;color:var(--navy)}.bottomnav{display:none}
+.foot-logo{display:inline-block;margin-top:18px}.foot-logo img{height:44px;display:block}
+.footer .foot-links{border-top:none;padding-top:14px}
+.footer-resp{line-height:1.65;margin:16px 0 0;max-width:760px}
+.foot-biz{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0}
+.foot-biz div{display:flex;gap:7px}.foot-biz dt{font-weight:700;color:var(--ink)}.foot-biz dd{margin:0}
+.footer-center{margin:14px 0 0}.footer-center a{font-weight:700;color:var(--navy);text-decoration:underline}
+.footer-copy{margin:10px 0 0}
 .ic{width:26px;height:26px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .hero{position:relative;overflow:hidden;border-radius:0 0 28px 28px;background:linear-gradient(115deg,#f4faff 30%,#d9ecfd 75%,#c4e2fb);padding:44px 48px 40px;margin:0 -20px}
 .hero:before{content:"";position:absolute;right:-120px;top:-160px;width:560px;height:560px;border-radius:50%;background:rgba(140,195,245,.35)}
