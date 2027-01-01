@@ -213,6 +213,30 @@ function home(){
   <div class="card"><div class="badge orange">${ic("checkTrust")}</div><b>승인 후 진행</b><p>승인 없이는 추가<br>비용이 없어요</p></div>
   <div class="card"><div class="badge">${ic("cameraTrust")}</div><b>작업 전후 사진</b><p>사진으로 남겨요</p></div>
  </section>
+ <section class="home-photo" aria-label="수리 작업 실사 사진">
+  <img src="${ASSETS.work2}" alt="방문 손잡이를 수리하는 작업 사진">
+  <div class="home-photo-txt">
+   <span class="home-photo-tag">작업 전후 사진</span>
+   <h2>작은 수리도<br><span class="o">사진으로 확인</span>하세요</h2>
+   <p>작업 전후를 사진으로 남겨, 무엇을 어떻게 고쳤는지 눈으로 확인할 수 있어요.</p>
+   <a class="btn" href="#/prices">가격표 보기 &gt;</a>
+  </div>
+ </section>
+ <div class="review-head">
+  <h2 class="sec-title">고객 후기</h2>
+  <p>시연용 예시 구성입니다. 실제 후기가 쌓이면 실제 후기로 교체합니다.</p>
+ </div>
+ <section class="reviews" aria-label="고객 후기 예시">
+  <article class="review"><div class="stars" aria-label="별점 5점 예시">★★★★★</div>
+   <p>가격을 먼저 보고 맡길 수 있어서 좋았어요. 작업 전후 사진도 바로 확인할 수 있었습니다.</p>
+   <div class="who"><span class="ava">예</span><span>예시 고객<small>전구 교체</small></span></div></article>
+  <article class="review"><div class="stars" aria-label="별점 5점 예시">★★★★★</div>
+   <p>추가 작업이 필요할 때 금액을 먼저 안내받고 승인한 뒤 진행해 안심됐어요.</p>
+   <div class="who"><span class="ava">예</span><span>예시 고객<small>방문 손잡이 교체</small></span></div></article>
+  <article class="review"><div class="stars" aria-label="별점 5점 예시">★★★★★</div>
+   <p>여러 수리를 한 번에 맡기니 출장비가 한 번만 붙어 편리했어요.</p>
+   <div class="who"><span class="ava">예</span><span>예시 고객<small>샤워기 헤드+호스 교체</small></span></div></article>
+ </section>
 `;
  const sf=document.getElementById("searchForm"),qi=document.getElementById("q");
  attachSuggest(sf,qi);
