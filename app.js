@@ -44,7 +44,7 @@ const CAT_META={
  "주방·생활":{icon:"pot",img:"catKitchen",desc:"싱크대, 렌지후드, 서랍"},
  "설치·기타":{icon:"gear",img:"catInstall",desc:"선반 설치, 안전바, 기타 수리"}
 };
-const catImg=(c,cls="catimg")=>`<img class="${cls}" src="${ASSETS[CAT_META[c].img]}" alt="">`;
+const catImg=(c,cls="catimg")=>`<span class="caticon ${cls}" aria-hidden="true">${ic(CAT_META[c].icon)}</span>`;
 const ITEM_IMG={"bulb":"thumbBulb","basin":"thumbBasin","shower-head-hose":"thumbShower","hinge":"thumbHinge","shower-faucet":"thumbFaucet","sink-faucet":"thumbFaucet","basin-faucet":"thumbFaucet","door-handle":"thumbHandle"};
 const thumb=it=>ITEM_IMG[it.id]
  ?`<img class="thumb" src="${ASSETS[ITEM_IMG[it.id]]}" alt="${esc(it.name)}">`

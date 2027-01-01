@@ -242,3 +242,23 @@ body{background:linear-gradient(180deg,#eaf4fe 0,#f7fbff 420px,#eef6fd 100%)}
 .stickybar{background:#fff}
 
 .trust p,.trust b{word-break:keep-all}
+
+/* ===== 깨진 이미지 수정 (2027-01-01) ===== */
+/* 카테고리 아이콘: 잘린 추출 이미지 대신 선 아이콘 */
+.caticon{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#e7f1fd;flex:none}
+.caticon .ic{width:62%;height:62%;stroke-width:1.7}
+.catrow .circle{width:auto;height:auto;background:none}
+.rank .circle{width:auto;height:auto;background:none}
+.rank .caticon{width:62px;height:62px}
+/* 묶음 배너 이미지 표시 (특이도 문제로 숨겨져 있었음) */
+.bundle img.bundle-img{display:block}
+.bundle img.bundle-house{display:none}
+@media(max-width:760px){
+ .bundle img.bundle-img{display:none}
+ .bundle img.bundle-house{display:block}
+}
+/* 부품 사진이 잘리지 않게 전체 표시 */
+.item img.thumb{object-fit:contain;background:#fff;padding:4px}
+.detail-hero{object-fit:contain;background:#fff;max-height:360px}
+@media(max-width:760px){.bundle img.bundle-house{width:148px;height:auto;object-fit:contain}}
+@media(max-width:760px){.bundle img.bundle-house{width:132px}}
