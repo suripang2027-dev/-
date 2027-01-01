@@ -53,6 +53,145 @@ const thumb=it=>ITEM_IMG[it.id]
 const vat=n=>Math.round(n*1.1);
 const head=(title,sub,char=true)=>`<div class="pagehead"><h1><a class="back" href="#/" aria-label="뒤로">‹</a>${title}</h1><p>${sub}</p>${char?`<img class="char" src="${ASSETS.char2}" alt="팡맨 캐릭터">`:""}</div>`;
 
+/* ===== 검색: 연관검색어·동의어·초성 검색 =====
+   고객이 실제로 쓰는 말(수도꼭지, 변기, 문손잡이, 전등 등)로도 품목이 나오게 한다. */
+const SEARCH_KEYS={
+ "bulb":"전등 램프 불빛 조명등 LED 엘이디 전구교체",
+ "living-light":"거실전등 천장등 메인등 거실조명",
+ "room-light":"방전등 침실등 방조명",
+ "kitchen-light":"주방전등 식탁등 주방조명",
+ "sensor-light":"센서등 자동등 현관센서",
+ "downlight":"매입등 스포트라이트 할로겐 다운라이트",
+ "switch":"전등스위치 벽스위치 스위치교체",
+ "outlet":"콘센트 플러그 전원 소켓",
+ "entrance-light":"현관전등 현관조명",
+ "toilet":"변기 양변기 화장실변기 변기교체",
+ "basin":"세면대 세면기 화장실세면대",
+ "shower-head-hose":"샤워기 샤워헤드 샤워호스 헤드 호스",
+ "shower-faucet":"샤워수전 욕실수전 수도꼭지 샤워수도꼭지",
+ "basin-faucet":"세면대수전 세면대수도꼭지 수도꼭지 수전",
+ "bidet":"비데 비데설치",
+ "door-handle":"손잡이 문손잡이 방문손잡이 도어핸들 문고리",
+ "door-leaf":"문짝 방문 문교체",
+ "bath-door":"욕실문 화장실문",
+ "door-closer":"도어클로저 문닫힘 클로저",
+ "door-packing":"패킹 문틈 현관문패킹 고무패킹",
+ "hinge":"경첩 문경첩 경첩조정",
+ "wall-hole":"구멍 벽구멍 못구멍 퍼티 구멍메움",
+ "ceiling-repair":"천장보수 천장구멍 퍼티",
+ "silicone":"실리콘 코킹 욕실실리콘 실리콘교체",
+ "floor-silicone":"바닥실리콘 실리콘",
+ "sink-faucet":"싱크대수전 싱크대수도꼭지 주방수도꼭지 수도꼭지 수전",
+ "hood":"후드 렌지후드 주방후드",
+ "drawer-rail":"서랍레일 서랍 서랍장레일",
+ "tv-bracket":"벽걸이티비 티비설치 TV설치 브라켓 벽걸이",
+ "safety-handle":"안전바 안전손잡이 손잡이바",
+ "drying-rack":"빨래건조대 건조대 천장건조대",
+ "anti-tip":"가구고정 전도방지 가구전도",
+ "smoke-detector":"화재경보기 연기감지기 감지기 경보기"
+};
+const normQ=s=>String(s||"").toLowerCase().replace(/[\s·・.,!?~\-_+()[\]]/g,"");
+const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const choseong=s=>[...String(s)].map(ch=>{const c=ch.charCodeAt(0);
+ return c>=0xac00&&c<=0xd7a3?CHO[Math.floor((c-0xac00)/588)]:ch;}).join("");
+const isChoseong=s=>/^[ㄱ-ㅎ]+$/.test(s);
+function searchScore(it,q){
+ const nq=normQ(q); if(!nq)return 0;
+ const name=normQ(it.name), cat=normQ(it.cat),
+       keys=normQ(SEARCH_KEYS[it.id]||""), desc=normQ(it.desc);
+ let s=0;
+ if(name===nq)s+=120; else if(name.startsWith(nq))s+=90;
+ else if(name.includes(nq))s+=70;
+ if(keys.split("").length&&normQ(SEARCH_KEYS[it.id]||"").includes(nq))s+=55;
+ (SEARCH_KEYS[it.id]||"").split(/\s+/).forEach(k=>{
+   const nk=normQ(k); if(nk&&nk===nq)s+=45; else if(nk&&nk.startsWith(nq))s+=25;});
+ if(cat.includes(nq))s+=30;
+ if(desc.includes(nq))s+=12;
+ // 띄어 쓴 여러 단어: 전부 걸릴 때 가산
+ const toks=String(q).trim().split(/\s+/).map(normQ).filter(Boolean);
+ if(toks.length>1&&toks.every(t=>(name+keys+cat).includes(t)))s+=50;
+ // 초성 검색 (예: ㅈㄱ → 전구)
+ if(isChoseong(nq)){
+   const toksCho=it.name.split(/\s+/).map(w=>choseong(w));
+   if(toksCho.some(w=>w.startsWith(nq)))s+=80;
+ }
+ return s;
+}
+const searchItems=q=>ITEMS.map(it=>({it,s:searchScore(it,q)}))
+ .filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.it.price-b.it.price).map(x=>x.it);
+/* 연관검색어: 입력 중 보여줄 추천어 목록 */
+function relatedTerms(q){
+ const nq=normQ(q); if(!nq)return [];
+ const terms=new Map();
+ const add=(label,sub,href)=>{if(label&&!terms.has(label))terms.set(label,{label,sub,href});};
+ searchItems(q).slice(0,6).forEach(it=>
+   add(it.name,`${it.cat} · ${won(it.price)}부터`,`#/item/${it.id}`));
+ CATEGORIES.forEach(c=>{if(normQ(c).includes(nq))
+   add(c,"카테고리 전체 보기",`#/prices/${encodeURIComponent(c)}`);});
+ Object.values(SEARCH_KEYS).join(" ").split(/\s+/)
+  .filter(k=>k&&normQ(k).includes(nq)&&normQ(k)!==nq)
+  .sort((a,b)=>(normQ(b).startsWith(nq)?1:0)-(normQ(a).startsWith(nq)?1:0))
+  .forEach(k=>add(k,"연관검색어",`#/search/${encodeURIComponent(k)}`));
+ return [...terms.values()].slice(0,8);
+}
+const saveRecent=q=>{if(!q)return;
+ const r=[q,...store("suripang-recent",[]).filter(x=>x!==q)].slice(0,8);
+ localStorage.setItem("suripang-recent",JSON.stringify(r));};
+const goSearch=q=>{q=String(q||"").trim();
+ if(!q){location.hash="#/prices";return;}
+ saveRecent(q);location.hash="#/search/"+encodeURIComponent(q);};
+/* 검색창 자동완성(연관검색어) 부착 */
+function attachSuggest(form,input){
+ form.classList.add("has-suggest");
+ const box=document.createElement("div");
+ box.className="suggest";box.setAttribute("role","listbox");box.hidden=true;
+ form.appendChild(box);
+ let rows=[],active=-1;
+ const close=()=>{box.hidden=true;active=-1;};
+ const open=()=>{
+  const q=input.value.trim();
+  let html="";
+  if(!q){
+   const recent=store("suripang-recent",[]);
+   const popular=["전구 교체","수도꼭지","샤워기","문손잡이","경첩 조정"];
+   html=`<p class="suggest-head">최근 검색어</p>`+
+    (recent.length?recent.map(r=>`<button type="button" class="suggest-row" data-go="#/search/${encodeURIComponent(r)}">${ic("search")}<span>${esc(r)}</span></button>`).join("")
+      :`<p class="suggest-none">최근 검색어가 없습니다.</p>`)+
+    `<p class="suggest-head">많이 찾는 수리</p>`+
+    popular.map(r=>`<button type="button" class="suggest-row" data-go="#/search/${encodeURIComponent(r)}">${ic("search")}<span>${esc(r)}</span></button>`).join("");
+  }else{
+   const rel=relatedTerms(q);
+   html=`<p class="suggest-head">연관검색어</p>`+
+    `<button type="button" class="suggest-row strong" data-search="${esc(q)}">${ic("search")}<span>“${esc(q)}” 검색</span></button>`+
+    (rel.length?rel.map(r=>`<button type="button" class="suggest-row" data-go="${r.href}">${ic("search")}<span>${esc(r.label)}<small>${esc(r.sub)}</small></span></button>`).join("")
+      :`<p class="suggest-none">연관 품목이 없어요. 다른 말로 검색하거나 채팅으로 물어보세요.</p>
+        <button type="button" class="suggest-row" data-chat="1">${ic("chat")}<span>채팅으로 물어보기</span></button>`);
+  }
+  box.innerHTML=html;box.hidden=false;active=-1;
+  rows=[...box.querySelectorAll(".suggest-row")];
+  rows.forEach(b=>b.addEventListener("mousedown",e=>{
+   e.preventDefault();close();
+   if(b.dataset.chat){openChat();return;}
+   if(b.dataset.search){goSearch(b.dataset.search);return;}
+   saveRecent(input.value.trim());location.hash=b.dataset.go;
+   if(location.hash===b.dataset.go)route();
+  }));
+ };
+ input.addEventListener("input",open);
+ input.addEventListener("focus",open);
+ input.addEventListener("blur",()=>setTimeout(close,150));
+ input.addEventListener("keydown",e=>{
+  if(box.hidden)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+   e.preventDefault();
+   active=e.key==="ArrowDown"?Math.min(active+1,rows.length-1):Math.max(active-1,0);
+   rows.forEach((r,i)=>r.classList.toggle("on",i===active));
+  }else if(e.key==="Enter"&&active>=0&&rows[active]){
+   e.preventDefault();rows[active].dispatchEvent(new Event("mousedown"));
+  }else if(e.key==="Escape")close();
+ });
+}
+
 function home(){
  app.innerHTML=`
  <section class="hero">
@@ -90,9 +229,9 @@ function home(){
    .map(r=>`<article class="review"><div class="stars">★★★★★</div><p>${r[0]}</p>
     <div class="who"><span class="ava">${r[1]}</span><span>${r[2]}<small>${r[3]}</small></span><span class="ex">예시</span></div></article>`).join("")}
  </section>`;
- document.getElementById("searchForm").onsubmit=e=>{e.preventDefault();
-  const q=document.getElementById("q").value.trim();
-  location.hash=q?"#/search/"+encodeURIComponent(q):"#/prices";};
+ const sf=document.getElementById("searchForm"),qi=document.getElementById("q");
+ attachSuggest(sf,qi);
+ sf.onsubmit=e=>{e.preventDefault();goSearch(qi.value);};
 }
 
 function itemCard(it){
@@ -127,15 +266,20 @@ function prices(cat){
 
 function searchPage(q){
  const recent=store("suripang-recent",[]);
- const results=q?ITEMS.filter(i=>(i.name+i.cat+i.desc).includes(q)):null;
+ const results=q?searchItems(q):null;
+ const related=q?relatedTerms(q).filter(r=>r.href.startsWith("#/search/")):[];
  const popular=["bulb","shower-faucet","hinge","tv-bracket"].map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);
  app.innerHTML=`
  <div class="pagehead"><h1><a class="back" href="#/">‹</a>검색</h1></div>
  <form class="searchpill" id="sf" style="max-width:none">${ic("search")}
   <input id="q" value="${esc(q||"")}" placeholder="어떤 수리가 필요하세요?" aria-label="품목 검색">
   <button class="btn" type="submit">검색</button></form>
- ${results?`<h2 class="sec-title">“${esc(q)}” 검색 결과</h2>
-   ${results.map(itemCard).join("")||'<div class="empty">검색 결과가 없습니다.<br>카테고리에서 찾아보시거나 문의 게시판으로 남겨주세요.</div>'}`
+ ${results?`<h2 class="sec-title">“${esc(q)}” 검색 결과 ${results.length}건</h2>
+   ${related.length?`<p class="related-row"><b>연관검색어</b> ${related.map(r=>`<a class="chip" href="${r.href}">${esc(r.label)}</a>`).join("")}</p>`:""}
+   ${results.map(itemCard).join("")||`<div class="empty">“${esc(q)}” 검색 결과가 없습니다.<br>
+     다른 말로 검색해 보세요. 예: 수도꼭지, 변기, 문손잡이, 전등<br>
+     <button class="btn" type="button" data-open-chat style="margin-top:14px">채팅으로 물어보기</button>
+     <a class="btn ghost" href="#/prices" style="margin-top:14px">카테고리에서 찾기</a></div>`}`
  :`
  <h2 class="sec-title">최근 검색어</h2>
  ${recent.length?recent.map(r=>`<a class="chip" href="#/search/${encodeURIComponent(r)}">${esc(r)}</a>`).join("")
@@ -151,11 +295,9 @@ function searchPage(q){
  <section class="navybanner"><img src="${ASSETS.char2}" alt="팡맨 캐릭터">
   <div><h2>어떤 수리가 필요할지 잘 모르겠다면<br><span class="y">카테고리로 찾아보세요!</span></h2>
   <p>원하는 항목을 선택하면 바로 견적 요청할 수 있어요</p></div></section>`}`;
- document.getElementById("sf").onsubmit=e=>{e.preventDefault();
-  const v=document.getElementById("q").value.trim(); if(!v)return;
-  const r=[v,...recent.filter(x=>x!==v)].slice(0,8);
-  localStorage.setItem("suripang-recent",JSON.stringify(r));
-  location.hash="#/search/"+encodeURIComponent(v);};
+ const sf=document.getElementById("sf"),qi=document.getElementById("q");
+ attachSuggest(sf,qi);
+ sf.onsubmit=e=>{e.preventDefault();goSearch(qi.value);};
 }
 
 function itemDetail(id){
@@ -364,6 +506,7 @@ function inquiry(){
   <button class="opt" data-kind="기타 문의">${ic("clip")}<span>기타 문의<small>게시판으로 문의해 주세요</small></span><span class="chev">›</span></button>
   <button class="opt" data-kind="A/S 문의">${ic("wrench")}<span>A/S 문의<small>작업 후 문제 접수</small></span><span class="chev">›</span></button>
  </div>
+ <button class="btn" type="button" data-open-chat style="width:100%;margin-top:14px;padding:16px">${ic("chat")} 채팅으로 문의하기</button>
  <form id="inqForm" class="card" style="margin-top:16px">
   <label style="font-weight:800;color:var(--navy)">문의 종류
   <select id="kind" style="margin:8px 0 14px"><option>기타 문의</option><option>A/S 문의</option></select></label>
@@ -458,6 +601,81 @@ function policy(){
  <p>작업 하자는 원래 시공한 팡맨이 먼저 책임지고, 필요하면 다른 팡맨이 처리합니다.
  자세한 기준은 확정 약관을 따릅니다.</p></div>`;
 }
+
+/* ===== 채팅 창 (시연용, 브라우저 저장) ===== */
+const chatPanel=document.getElementById("chatPanel"),
+      chatFab=document.getElementById("chatFab"),
+      chatMsgs=document.getElementById("chatMsgs"),
+      chatInput=document.getElementById("chatInput");
+const chatLog=()=>store("suripang-chat",[]);
+function renderChat(){
+ const log=chatLog();
+ chatMsgs.innerHTML=(log.length?log:[
+  {from:"bot",text:"안녕하세요, 수리팡입니다. 어떤 수리가 필요하신가요? 가격, A/S, 취소·환불 중 궁금한 점을 남겨주세요."}
+ ]).map(m=>`<div class="chat-msg ${m.from}">${esc(m.text)}</div>`).join("");
+ chatMsgs.scrollTop=chatMsgs.scrollHeight;
+}
+function openChat(prefill){
+ renderChat();
+ chatPanel.hidden=false;
+ chatFab.setAttribute("aria-expanded","true");
+ if(prefill)chatInput.value=prefill;
+ setTimeout(()=>chatInput.focus(),50);
+}
+function closeChat(){
+ chatPanel.hidden=true;
+ chatFab.setAttribute("aria-expanded","false");
+}
+function chatReply(text){
+ const t=normQ(text);
+ // 문장 안에서 품목명·동의어가 들어 있는지 찾아 가장 길게 맞는 품목을 고른다
+ const hits=ITEMS.map(it=>{
+   const cands=[it.name,...(SEARCH_KEYS[it.id]||"").split(/\s+/)];
+   const hit=Math.max(0,...cands.map(c=>t.includes(normQ(c))?normQ(c).length:0));
+   return {it,hit};
+ }).filter(x=>x.hit>=2).sort((a,b)=>b.hit-a.hit);
+ const found=hits[0]?.it;
+ const sameTop=hits.filter(x=>x.hit===hits[0]?.hit).map(x=>x.it);
+ if(found&&/(가격|얼마|비용|교체|설치|수리)/.test(text)){
+  if(sameTop.length>1)
+   return sameTop.slice(0,3).map(it=>`${it.name} ${won(it.price)}부터`).join(", ")+
+    " 안내합니다. (공급가, 부가세·자재비 별도) 추가 작업은 승인 후 진행합니다. 가격표에서 상세·가격을 확인해 주세요.";
+  return `${found.name} — ${found.unit} 공급가 ${won(found.price)}, 부가세 포함 ${won(vat(found.price))}부터 안내합니다. 자재비는 별도이고, 추가 작업은 승인 후 진행합니다. 가격표에서 상세·가격을 확인해 주세요.`;
+ }
+ if(t.includes("취소")||t.includes("환불"))
+  return `팡맨 출발 전 취소는 전액 환불됩니다. 출발 후 도착 전 ${won(16500)}, 도착 후 노쇼·현장 단순 취소 ${won(22000)} 기준이 적용될 수 있습니다.`;
+ if(t.includes("as")||text.includes("A/S")||t.includes("하자")||t.includes("다시"))
+  return "A/S는 원래 시공한 팡맨이 먼저 책임지고 처리합니다. 작업 내용과 사진을 문의 게시판 A/S 문의로 남겨주세요.";
+ if(t.includes("가격")||t.includes("얼마")||t.includes("비용"))
+  return "품목별 가격을 먼저 안내합니다. 홈 검색창에 수도꼭지, 변기, 전등처럼 찾으시는 수리를 입력하면 연관 품목과 가격이 나옵니다.";
+ if(t.includes("배정")||t.includes("언제")||t.includes("방문"))
+  return "요청 후 가까운 팡맨을 배정하고, 희망 날짜를 기준으로 안내드립니다. 내 요청 화면에서 진행 상태를 확인할 수 있습니다.";
+ return "문의 감사합니다. 시연용 채팅이라 실제 상담원 연결은 되지 않습니다. 남겨주신 내용은 이 기기에 저장되며, 실제 접수는 문의 게시판(기타 문의·A/S 문의)에서 해주세요.";
+}
+function sendChat(text){
+ text=String(text||"").trim(); if(!text)return;
+ const log=chatLog();log.push({from:"me",text});
+ localStorage.setItem("suripang-chat",JSON.stringify(log.slice(-60)));
+ renderChat();
+ setTimeout(()=>{
+  const l=chatLog();l.push({from:"bot",text:chatReply(text)});
+  localStorage.setItem("suripang-chat",JSON.stringify(l.slice(-60)));
+  renderChat();
+ },450);
+}
+chatFab.onclick=()=>chatPanel.hidden?openChat():closeChat();
+document.getElementById("chatClose").onclick=closeChat;
+document.getElementById("chatForm").onsubmit=e=>{
+ e.preventDefault();sendChat(chatInput.value);chatInput.value="";};
+document.querySelectorAll("[data-chat-q]").forEach(b=>
+ b.onclick=()=>sendChat(b.dataset.chatQ));
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-open-chat]");
+ if(b){e.preventDefault();openChat(b.dataset.openChat||"");}
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!chatPanel.hidden)closeChat();
+});
 
 function route(){
  const h=location.hash.replace(/^#\//,"");const [page,arg]=h.split("/");
