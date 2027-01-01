@@ -705,6 +705,8 @@ function myPage(){
   ${[["pin","주소 관리","등록된 주소를 확인하고 관리해요","#/my"],
      ["card","결제수단","등록된 카드와 계좌를 관리해요","#/my"],
      ["bell","알림 설정","공지·진행 알림 수신 여부를 설정해요","#/my"],
+     ["store","회사소개","수리팡은 이런 회사입니다","#/company"],
+     ["doc","이용 안내","가격·취소·A/S 기준을 안내해요","#/policy"],
      ["doc","이용약관","수리팡 이용에 대한 약관","#/policy"],
      ["lock","개인정보 처리방침","개인정보 수집·이용·보관 안내","#/policy"],
      ["store","사업자 정보확인","사업자 등록정보를 확인해요","#/company"]]
@@ -731,7 +733,13 @@ function company(){
  </section>
  <h2 class="sec-title">공정 · 정직 · 살핌</h2>
  <p style="line-height:1.7;font-size:17px">수리에서 생활지원과 돌봄까지, 이웃의 일상을 살피는 방향으로 나아갑니다.</p>
- <p><a class="btn" href="#/prices">가격부터 보고 맡기세요</a></p>`;
+ <h2 class="sec-title">가격부터 보고 맡기세요</h2>
+ <p style="line-height:1.7;font-size:17px">전기·조명, 수도·배관, 문·잠금장치, 벽·바닥·마감, 주방·생활, 설치·기타까지
+ 품목별 가격을 먼저 확인하고 맡길 수 있습니다. 같은 방문에서 여러 작업을 맡기면 출장비는 한 번만 듭니다.</p>
+ <p><a class="btn" href="#/prices">가격표 보기</a></p>
+ <h2 class="sec-title">사업자 정보</h2>
+ <div class="card"><p style="line-height:1.9;margin:0">상호 수리팡 · 대표자 김경남<br>
+ 사업자등록번호 112-24-14220<br>이메일 suripang2027@gmail.com · suripang.com</p></div>`;
 }
 function policy(){
  app.innerHTML=head("이용 안내","가격·취소·A/S 기준을 안내합니다.",false)+`
