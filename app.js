@@ -37,19 +37,20 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.ge
 document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=ic(el.dataset.icon));
 
 const CAT_META={
- "전기·조명":{icon:"bulb",desc:"전구, 조명, 콘센트, 스위치"},
- "수도·배관":{icon:"faucet",desc:"수도꼭지, 변기, 세면대, 샤워"},
- "문·잠금장치":{icon:"door",desc:"문, 문손잡이, 경첩, 도어클로저"},
- "벽·바닥·마감":{icon:"roller",desc:"벽 보수, 바닥, 실리콘"},
- "주방·생활":{icon:"pot",desc:"싱크대, 렌지후드, 서랍"},
- "설치·기타":{icon:"gear",desc:"선반 설치, 안전바, 기타 수리"}
+ "전기·조명":{icon:"bulb",img:"catElec",desc:"전구, 조명, 콘센트, 스위치"},
+ "수도·배관":{icon:"faucet",img:"catWater",desc:"수도꼭지, 변기, 세면대, 샤워"},
+ "문·잠금장치":{icon:"door",img:"catDoor",desc:"문, 문손잡이, 경첩, 도어클로저"},
+ "벽·바닥·마감":{icon:"roller",img:"catWall",desc:"벽 보수, 바닥, 실리콘"},
+ "주방·생활":{icon:"pot",img:"catKitchen",desc:"싱크대, 렌지후드, 서랍"},
+ "설치·기타":{icon:"gear",img:"catInstall",desc:"선반 설치, 안전바, 기타 수리"}
 };
-const ITEM_IMG={"bulb":"thumbBulb","basin":"thumbBasin","shower-head-hose":"thumbShower","hinge":"thumbHinge","shower-faucet":"thumbFaucet"};
+const catImg=(c,cls="catimg")=>`<img class="${cls}" src="${ASSETS[CAT_META[c].img]}" alt="">`;
+const ITEM_IMG={"bulb":"thumbBulb","basin":"thumbBasin","shower-head-hose":"thumbShower","hinge":"thumbHinge","shower-faucet":"thumbFaucet","sink-faucet":"thumbFaucet","basin-faucet":"thumbFaucet","door-handle":"thumbHandle"};
 const thumb=it=>ITEM_IMG[it.id]
  ?`<img class="thumb" src="${ASSETS[ITEM_IMG[it.id]]}" alt="${esc(it.name)}">`
  :`<span class="thumbic">${ic(CAT_META[it.cat].icon)}</span>`;
 const vat=n=>Math.round(n*1.1);
-const head=(title,sub,char=true)=>`<div class="pagehead"><h1><a class="back" href="#/" aria-label="뒤로">‹</a>${title}</h1><p>${sub}</p>${char?`<img class="char" src="${ASSETS.char}" alt="팡맨 캐릭터">`:""}</div>`;
+const head=(title,sub,char=true)=>`<div class="pagehead"><h1><a class="back" href="#/" aria-label="뒤로">‹</a>${title}</h1><p>${sub}</p>${char?`<img class="char" src="${ASSETS.char2}" alt="팡맨 캐릭터">`:""}</div>`;
 
 function home(){
  app.innerHTML=`
@@ -60,20 +61,20 @@ function home(){
   <form class="searchpill" id="searchForm">${ic("search")}
    <input id="q" placeholder="어떤 수리가 필요하신가요?" aria-label="품목 검색">
    <button class="btn" type="submit">가격표 정찰제 &gt;</button></form>
-  <img class="hero-char" src="${ASSETS.hero}" alt="팡맨 캐릭터">
+  <img class="hero-char" src="${ASSETS.hero2}" alt="팡맨 캐릭터">
  </section>
- <nav class="catbar">${CATEGORIES.map(c=>`<a href="#/prices/${encodeURIComponent(c)}">${ic(CAT_META[c].icon)}${c}</a>`).join("")}</nav>
- <section class="bundle"><img src="${ASSETS.toolbox}" alt="공구함">
+ <nav class="catbar">${CATEGORIES.map(c=>`<a href="#/prices/${encodeURIComponent(c)}">${catImg(c)}<span>${c}</span></a>`).join("")}</nav>
+ <section class="bundle"><img class="bundle-img" src="${ASSETS.toolbox2}" alt="공구함">
   <div><h2>묶음수리 출장비는 <span class="o">한 번만!</span></h2>
   <p>세 번째부터 시공비 <span class="o">할인</span>까지!</p></div>
-  <a class="btn navy" href="#/prices">자세히 보기 &gt;</a></section>
+  <a class="btn navy" href="#/prices">자세히 보기 &gt;</a><img class="bundle-house" src="${ASSETS.house}" alt="집"></section>
  <h2 class="sec-title">수리팡이 지키는 세 가지</h2>
  <section class="trust">
   <div class="card"><div class="badge navy">${ic("won")}</div><b>가격 사전안내</b><p>견적 전 가격을 미리<br>알려드려요</p></div>
   <div class="card"><div class="badge orange">${ic("check")}</div><b>승인 후 진행</b><p>승인 없이는 추가<br>비용이 없어요</p></div>
   <div class="card"><div class="badge">${ic("camera")}</div><b>작업 전후 사진</b><p>사진으로 남겨요</p></div>
  </section>
- <section class="photoband"><img src="${ASSETS.work}" alt="방문 손잡이를 수리하는 팡맨">
+ <section class="photoband"><img src="${ASSETS.work2}" alt="방문 손잡이를 수리하는 팡맨">
   <div class="txt"><span class="tag">작업 전후 사진</span>
   <h2>작업 전후 사진으로<br><span class="o">확인하세요</span></h2>
   <p>수리 전부터 완료 후까지,<br>사진으로 남겨 직접 확인하세요.</p>
@@ -105,7 +106,7 @@ function prices(cat){
   app.innerHTML=head("가격표","수리 카테고리를 선택하세요<br>카테고리별 예상 가격을 확인할 수 있어요")+`
   <div class="catlist">${CATEGORIES.map(c=>`
    <a class="catrow" href="#/prices/${encodeURIComponent(c)}">
-    <span class="circle">${ic(CAT_META[c].icon)}</span>
+    <span class="circle">${catImg(c,"catimg-lg")}</span>
     <span><b>${c}</b><span>${CAT_META[c].desc}</span></span><span class="chev">›</span></a>`).join("")}
   </div>
   <div class="noticebar">${ic("shield")}<div><b>작업 전 정확한 견적을 안내해 드려요</b>
@@ -141,12 +142,12 @@ function searchPage(q){
  <h2 class="sec-title">인기 품목</h2>
  <div class="rank">${popular.map((it,i)=>`
   <a href="#/item/${it.id}"><span class="no">${i+1}</span>
-  <span class="circle">${ic(CAT_META[it.cat].icon)}</span>
+  <span class="circle">${catImg(it.cat,"catimg-lg")}</span>
   <span><b>${esc(it.name)}</b><span>${esc(it.cat)} · ${won(it.price)}부터</span></span>
   <span class="chev">›</span></a>`).join("")}</div>
  <h2 class="sec-title">카테고리</h2>
- <div class="catgrid">${CATEGORIES.map(c=>`<a href="#/prices/${encodeURIComponent(c)}">${ic(CAT_META[c].icon)}${c}</a>`).join("")}</div>
- <section class="navybanner"><img src="${ASSETS.char}" alt="팡맨 캐릭터">
+ <div class="catgrid">${CATEGORIES.map(c=>`<a href="#/prices/${encodeURIComponent(c)}">${catImg(c,"catimg-lg")}<span>${c}</span></a>`).join("")}</div>
+ <section class="navybanner"><img src="${ASSETS.char2}" alt="팡맨 캐릭터">
   <div><h2>어떤 수리가 필요할지 잘 모르겠다면<br><span class="y">카테고리로 찾아보세요!</span></h2>
   <p>원하는 항목을 선택하면 바로 견적 요청할 수 있어요</p></div></section>`}`;
  document.getElementById("sf").onsubmit=e=>{e.preventDefault();
@@ -193,7 +194,7 @@ function requestPage(){
  <form id="reqForm">
  <section class="step"><h2><span class="num">1</span>작업 종류 선택<span class="req">필수</span></h2>
   <div class="optgrid" id="catGrid">${CATEGORIES.map(c=>`
-   <button type="button" class="opt ${c===cat?"on":""}" data-cat="${c}">${ic(CAT_META[c].icon)}${c}</button>`).join("")}</div>
+   <button type="button" class="opt ${c===cat?"on":""}" data-cat="${c}">${catImg(c,"catimg-sm")}${c}</button>`).join("")}</div>
   <div id="itemChips" style="margin-top:14px"></div></section>
  <section class="step"><h2><span class="num">2</span>증상 선택<span class="req">필수</span></h2>
   <p style="margin:0 0 12px;color:var(--muted)">해당하는 증상을 모두 선택해 주세요.</p>
@@ -329,7 +330,7 @@ function checkout(){
 
 function pangman(){
  app.innerHTML=head("팡맨 선택 요청","원하는 팡맨을 골라 요청하세요<br>경력, 지역, 가능한 작업을 확인하고 선택할 수 있어요.")+`
- <div class="empty"><img src="${ASSETS.char}" alt="팡맨 캐릭터" style="height:120px;border-radius:16px">
+ <div class="empty"><img src="${ASSETS.char2}" alt="팡맨 캐릭터" style="height:140px;mix-blend-mode:multiply">
  <h2 style="color:var(--navy)">배정 가능한 팡맨을 확인 중이에요</h2>
  <p>실제 팡맨 정보가 등록되면 이곳에서 선택할 수 있습니다.<br>
  지금은 빠른 매칭으로 요청하시면 가까운 팡맨이 배정됩니다.</p>
@@ -405,7 +406,7 @@ function myPage(){
  const n=requests().length;
  app.innerHTML=head("내 정보","내 정보를 한눈에 관리하세요.",false)+`
  <div class="card" style="display:flex;align-items:center;gap:18px">
-  <img src="${ASSETS.char}" alt="팡맨 캐릭터" style="height:84px;border-radius:14px">
+  <img src="${ASSETS.char2}" alt="팡맨 캐릭터" style="height:84px;mix-blend-mode:multiply">
   <div><b style="font-size:24px;color:var(--navy)">로그인이 필요해요</b>
   <p style="margin:4px 0 0;color:var(--muted)">로그인 기능은 서버 연결 후 제공됩니다.</p></div>
   <a class="btn ghost" href="#/inquiry" style="margin-left:auto">문의하기 &gt;</a></div>
@@ -422,7 +423,7 @@ function myPage(){
    .map(m=>`<a class="menurow" href="${m[3]}"><span class="circle">${ic(m[0])}</span>
     <span><b>${m[1]}</b><span>${m[2]}</span></span><span class="chev">›</span></a>`).join("")}
  </div>
- <section class="navybanner"><img src="${ASSETS.char}" alt="팡맨 캐릭터">
+ <section class="navybanner"><img src="${ASSETS.char2}" alt="팡맨 캐릭터">
   <div><h2>궁금한 점이 있으신가요?</h2><p>게시판으로 문의해 주세요. 평일 09:00 - 18:00</p></div>
   <a class="btn" href="#/inquiry" style="margin-left:auto">문의하기 →</a></section>`;
 }
