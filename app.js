@@ -360,27 +360,26 @@ function itemDetail(id){
  const asMonths=AS_12.includes(it.id)?12:6;
  const related=ITEMS.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4);
  app.innerHTML=`
- <div class="pagehead"><h1><a class="back" href="#/prices/${encodeURIComponent(it.cat)}">‹</a>품목 상세</h1></div>
+ <div class="detail-wrap">
+ <div class="pagehead detail-head"><h1><a class="back" href="#/prices/${encodeURIComponent(it.cat)}">‹</a>품목 상세</h1></div>
  <img class="detail-hero" src="${hero}" alt="${esc(it.name)} 실사 사진">
- <p style="margin:18px 0 4px;color:var(--muted);font-weight:700">${esc(it.cat)} &gt; ${esc(it.name)}</p>
- <h2 style="font-size:32px;color:var(--navy);margin:0">${esc(it.name)}</h2>
- <p style="margin:10px 0 0;color:var(--muted);line-height:1.6">${esc(it.desc)}. 작업 전에 가격을 먼저 안내하고, 추가 비용이 생기면 승인받은 뒤에만 진행합니다.</p>
- <div class="pricecard"><div><small>단위</small><br><b style="font-size:20px;color:var(--navy)">${esc(it.unit)}</b></div>
-  <div class="amt"><small>공급가</small> <b>${won(it.price)}</b><br>
-  <span class="vatpill">부가세 포함가</span> <span class="vat">${won(vat(it.price))}</span> <small>(부가세 10% 포함)</small></div></div>
- <div class="card" style="margin-top:14px"><h3 class="detail-h">가격 구성</h3>
-  <table class="detail-table">
-   <tr><td>시공비 (공급가)</td><td>${won(it.price-15000)}</td></tr>
-   <tr><td>출장비 (공급가, 표시 가격에 포함)</td><td>${won(15000)}</td></tr>
-   <tr><td>부가세 10%</td><td>${won(vat(it.price)-it.price)}</td></tr>
-   <tr class="sum"><td>부가세 포함가</td><td>${won(vat(it.price))}</td></tr>
-  </table>
-  <p class="detail-note">출장비는 표시 가격에 포함되어 있어 따로 받지 않습니다. 자재비(부품 본품·소모성 부자재)는 별도이며, 현장에서 안내하고 승인받은 뒤 청구됩니다.</p></div>
- <h2 class="sec-title" style="font-size:24px">작업 과정</h2>
- <div class="card"><ol class="steps-list">${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
-  <p class="detail-note">작업 전후 사진을 제공해 드립니다. 현장 상태에 따라 순서가 달라질 수 있습니다.</p></div>
- <h2 class="sec-title" style="font-size:24px">포함 범위</h2>
- <div class="card"><ul class="scope" style="margin:0;padding-left:20px">
+ <p class="detail-crumb">${esc(it.cat)} &gt; ${esc(it.name)}</p>
+ <h2 class="detail-title">${esc(it.name)}</h2>
+ <p class="detail-desc">${esc(it.desc)}. 작업 전에 가격을 먼저 안내하고, 추가 비용이 생기면 승인받은 뒤에만 진행합니다.</p>
+ <div class="pricecard">
+  <div class="price-main">
+   <div class="price-unit"><small>단위</small><b>${esc(it.unit)}</b></div>
+   <div class="amt"><small>공급가</small> <b>${won(it.price)}</b><br>
+   <span class="vatpill">부가세 포함가</span> <span class="vat">${won(vat(it.price))}</span> <small>(부가세 10% 포함)</small></div>
+  </div>
+  <div class="detail-meta">
+   <div>${ic("check")}<span><small>방문 수리</small><b>출장비 포함</b></span></div>
+   <div>${ic("camera")}<span><small>작업 기록</small><b>작업 전후 사진</b></span></div>
+   <div>${ic("shield")}<span><small>시공 후</small><b>A/S ${asMonths}개월</b></span></div>
+  </div>
+ </div>
+ <h2 class="sec-title detail-sec">포함 범위</h2>
+ <div class="card"><ul class="scope check-list">
   <li>${esc(it.desc)}</li>
   <li>출장비 포함 (같은 방문에서 여러 작업을 맡기면 출장비는 한 번만)</li>
   <li>작업 전후 사진 제공</li>
@@ -390,21 +389,35 @@ function itemDetail(id){
   <li>부품 본품과 소모성 부자재 비용 (자재비 별도)</li>
   <li>인테리어 같은 대규모 공사</li>
   <li>요청 범위를 넘는 추가 작업 (승인 후 별도 진행)</li></ul></div>
+ <div class="warnbar material-warn"><b>⚠ 자재비는 별도입니다</b>
+  <p>부품 본품과 소모성 부자재는 현장 상황에 따라 별도 청구됩니다. 금액을 먼저 안내하고 승인받은 뒤 진행합니다.</p></div>
+ <h2 class="sec-title detail-sec">가격 구성</h2>
+ <div class="card">
+  <table class="detail-table">
+   <tr><td>시공비 (공급가)</td><td>${won(it.price-15000)}</td></tr>
+   <tr><td>출장비 (공급가, 표시 가격에 포함)</td><td>${won(15000)}</td></tr>
+   <tr><td>부가세 10%</td><td>${won(vat(it.price)-it.price)}</td></tr>
+   <tr class="sum"><td>부가세 포함가</td><td>${won(vat(it.price))}</td></tr>
+  </table>
+  <p class="detail-note">출장비는 표시 가격에 포함되어 있어 따로 받지 않습니다. 자재비(부품 본품·소모성 부자재)는 별도이며, 현장에서 안내하고 승인받은 뒤 청구됩니다.</p></div>
+ <h2 class="sec-title detail-sec">작업 과정</h2>
+ <div class="card"><ol class="steps-list">${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+  <p class="detail-note">작업 전후 사진을 제공해 드립니다. 현장 상태에 따라 순서가 달라질 수 있습니다.</p></div>
  <div class="warnbar"><b>요청 전에 확인해 주세요</b>
   <ul class="scope" style="margin:8px 0 0;padding-left:20px">${guide.check.map(c=>`<li>${esc(c)}</li>`).join("")}
   <li>사진 3장과 증상 설명은 요청 시 필수입니다</li></ul>
   <p style="margin:10px 0 0">${esc(guide.caution)}</p></div>
- <h2 class="sec-title" style="font-size:24px">묶음·할증 안내</h2>
+ <h2 class="sec-title detail-sec">묶음·할증 안내</h2>
  <div class="card"><ul class="scope" style="margin:0;padding-left:20px">
   <li><b>묶음수리:</b> 같은 방문에서 두 번째 작업부터 출장비가 중복되지 않고, 세 번째 작업부터는 추가 할인이 금액으로 안내됩니다.</li>
   <li><b>주말·공휴일</b> 방문 10,000원, <b>야간</b>(19시부터 방문 요청) 20,000원, <b>주말 야간</b> 30,000원이 방문당 한 번 추가됩니다. (공급가, 부가세 별도)</li>
   <li>같은 품목을 여러 개 맡기면 수량에 따른 세부 추가금이 안내됩니다.</li></ul></div>
- <h2 class="sec-title" style="font-size:24px">A/S·취소 안내</h2>
+ <h2 class="sec-title detail-sec">A/S·취소 안내</h2>
  <div class="card"><ul class="scope" style="margin:0;padding-left:20px">
   <li>이 품목의 A/S 기간은 <b>${asMonths}개월</b>입니다. 원래 시공한 팡맨이 먼저 책임지고 처리합니다.</li>
   <li>A/S 접수는 문의 게시판의 A/S 문의로 남겨주세요.</li>
   <li>팡맨 출발 전 취소는 전액 환불됩니다. 출발 후 도착 전 취소 16,500원, 도착 후 취소·노쇼 22,000원(부가세 포함)이 기준입니다.</li></ul></div>
- <h2 class="sec-title" style="font-size:24px">자주 묻는 질문</h2>
+ <h2 class="sec-title detail-sec">자주 묻는 질문</h2>
  <div class="faq">
   <details><summary>자재를 직접 준비해도 되나요?</summary>
    <p>보유한 자재가 있으면 요청 내용에 규격·모델을 적어주세요. 현장에서 사용 가능 여부를 확인한 뒤 진행합니다.</p></details>
@@ -413,12 +426,13 @@ function itemDetail(id){
   <details><summary>결제는 언제 하나요?</summary>
    <p>요청 접수 후 견적 확인·승인 단계에서 결제합니다. 승인 없는 추가 비용은 없습니다.</p></details>
  </div>
- ${related.length?`<h2 class="sec-title" style="font-size:24px">같은 카테고리 다른 품목</h2>
+ ${related.length?`<h2 class="sec-title detail-sec">같은 카테고리 다른 품목</h2>
  <div class="card" style="padding:6px 18px">${related.map(r=>`
   <a class="related-row" href="#/item/${r.id}"><img class="related-thumb" src="${ASSETS[ITEM_IMG[r.id]]}" alt="${esc(r.name)} 실사 사진"><span>${esc(r.name)}<small>${esc(r.unit)}</small></span>
   <b>${won(r.price)}<small>공급가</small></b><span class="chev">›</span></a>`).join("")}</div>`:""}
- <div class="ctarow"><button class="fav" id="fav">♡<br>찜하기</button>
- <button class="btn" id="add">요청하기 &gt;</button></div>`;
+ <div class="ctarow detail-cta"><button class="fav" id="fav">♡<br>찜하기</button>
+ <button class="btn" id="add">요청하기 &gt;</button></div>
+ </div>`;
  document.getElementById("add").onclick=()=>{const c=cart();c.push(it.id);setCart(c);location.hash="#/request";};
  document.getElementById("fav").onclick=e=>{e.currentTarget.innerHTML="♥<br>찜했어요";};
 }
