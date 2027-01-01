@@ -234,32 +234,38 @@ function home(){
 
 function itemCard(it){
  return `<a class="item" href="#/item/${it.id}">${thumb(it)}
-  <div><h3>${esc(it.name)}</h3><p class="unit">${esc(it.unit)}</p></div>
-  <div class="price"><small>단위 공급가</small><b>${won(it.price)}</b><br>
+  <div class="item-body"><h3>${esc(it.name)}</h3><p class="unit">${esc(it.unit)}</p>
+  <div class="price"><small>부가세 별도</small><b>${won(it.price)}</b>
   <span class="vatpill">부가세 포함 ${won(vat(it.price))}</span>
-  <span class="detail-link">상세·가격 보기 &gt;</span></div></a>`;
+  <span class="detail-link">상세·가격 보기 &gt;</span></div></div></a>`;
 }
 function prices(cat){
  if(!cat){
   app.innerHTML=head("가격표","수리 카테고리를 선택하세요<br>카테고리별 예상 가격을 확인할 수 있어요")+`
   <div class="catlist">${CATEGORIES.map(c=>`
    <a class="catrow" href="#/prices/${encodeURIComponent(c)}">
-    <span class="circle">${catImg(c,"catimg-lg")}</span>
-    <span><b>${c}</b><span>${CAT_META[c].desc}</span></span><span class="chev">›</span></a>`).join("")}
+    ${catImg(c,"catimg-lg")}
+    <span class="catrow-txt"><b>${c}</b><span>${CAT_META[c].desc}</span></span><span class="chev">›</span></a>`).join("")}
   </div>
-  <div class="noticebar">${ic("shield")}<div><b>작업 전 정확한 견적을 안내해 드려요</b>
+  <div class="noticebar price-notice">${ic("shield")}<div><b>작업 전 정확한 견적을 안내해 드려요</b>
   <p>사진으로 남기는 작업 전후 기록</p></div></div>`;
   return;
  }
  const list=ITEMS.filter(i=>i.cat===cat);
- app.innerHTML=head("가격표",`${esc(cat)} · 품목별 단위 공급가를 확인하세요.`)+`
- <span class="infopill">ⓘ 부가세·자재비 별도 안내</span>
- <p style="margin:0">아래 가격은 작업 단위 공급가 기준이며, 자재비는 품목과 규격에 따라 별도 안내됩니다.
- 표시 가격에 출장비 ${won(TRAVEL_FEE)}이 포함되어 있어요.</p>
+ app.innerHTML=`<div class="pagehead price-head"><h1><a class="back" href="#/prices" aria-label="가격표로">‹</a>${esc(cat)}</h1>
+ <p>작업마다 가격을 확인하세요.</p><img class="char" src="${ASSETS.char2}" alt="팡맨 캐릭터"></div>
+ <span class="infopill">ⓘ 자재비는 별도예요</span>
+ <p class="price-guide">작업마다 부가세를 뺀 가격과 부가세를 더한 가격을 함께 보여 드려요. 자재비는 품목과 규격에 따라 따로 안내해 드려요.<br>
+ <b>표시 가격에 출장비 ${won(TRAVEL_FEE)}이 포함되어 있어요. 출장비를 따로 받지 않아요.</b></p>
  <div class="itemgrid">${list.map(itemCard).join("")||'<div class="empty">해당 품목이 없습니다.</div>'}</div>
- <div class="noticebar">${ic("shield")}<div><b>안내</b>
- <p>표시 가격은 단위 공급가 기준입니다. 부가세·자재비는 별도로 안내됩니다.
- 현장 상태와 규격에 따라 추가 작업이 필요할 수 있으며, 추가 비용은 승인 후 진행합니다.</p></div></div>`;
+ <div class="noticebar guide-notice">${ic("shield")}<div><b>안내</b>
+ <ul>
+  <li>표시 가격에 출장비 ${won(TRAVEL_FEE)}이 포함되어 있어요. 출장비를 따로 받지 않아요.</li>
+  <li>자재비는 별도로 안내됩니다.</li>
+  <li>현장 상태와 규격에 따라 추가 작업이 필요할 수 있습니다.</li>
+  <li>주말·공휴일이나 19시 이후에 방문하면 시간 할증이 방문당 한 번 붙어요(부가세 별도): 주말·공휴일 10,000원, 평일 19시부터 20,000원, 주말·공휴일 19시부터 30,000원.</li>
+  <li>사진은 참고 이미지예요. 실제 제품 사진이나 규격 보증이 아니고, 제품은 실측한 뒤 정해요.</li>
+ </ul></div></div>`;
 }
 
 function searchPage(q){
@@ -359,23 +365,24 @@ function itemDetail(id){
  const steps=DETAIL_STEPS[it.id]||[it.desc,"작업 전후 사진 제공"];
  const asMonths=AS_12.includes(it.id)?12:6;
  const related=ITEMS.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4);
+ const bundle2=it.price-TRAVEL_FEE;
+ const bundle3=bundleLines([it,it,it])[2].amount;
  app.innerHTML=`
  <div class="detail-wrap">
- <div class="pagehead detail-head"><h1><a class="back" href="#/prices/${encodeURIComponent(it.cat)}">‹</a>품목 상세</h1></div>
- <img class="detail-hero" src="${hero}" alt="${esc(it.name)} 실사 사진">
- <p class="detail-crumb">${esc(it.cat)} &gt; ${esc(it.name)}</p>
- <h2 class="detail-title">${esc(it.name)}</h2>
- <p class="detail-desc">${esc(it.desc)}. 작업 전에 가격을 먼저 안내하고, 추가 비용이 생기면 승인받은 뒤에만 진행합니다.</p>
+ <div class="detail-hero-box"><span class="ref-badge">▣ 참고 이미지</span>
+ <img class="detail-hero" src="${hero}" alt="${esc(it.name)} 실사 사진"></div>
+ <p class="detail-crumb"><a href="#/prices">가격표</a> &gt; <a href="#/prices/${encodeURIComponent(it.cat)}">${esc(it.cat)}</a></p>
+ <h1 class="detail-title">${esc(it.name)}</h1>
  <div class="pricecard">
   <div class="price-main">
    <div class="price-unit"><small>단위</small><b>${esc(it.unit)}</b></div>
-   <div class="amt"><small>공급가</small> <b>${won(it.price)}</b><br>
-   <span class="vatpill">부가세 포함가</span> <span class="vat">${won(vat(it.price))}</span> <small>(부가세 10% 포함)</small></div>
+   <div class="price-labels"><span>부가세 별도</span><span>부가세 포함</span></div>
+   <div class="amt"><b>${won(it.price)}</b><span class="vat">${won(vat(it.price))}</span></div>
   </div>
   <div class="detail-meta">
-   <div>${ic("check")}<span><small>방문 수리</small><b>출장비 포함</b></span></div>
-   <div>${ic("camera")}<span><small>작업 기록</small><b>작업 전후 사진</b></span></div>
-   <div>${ic("shield")}<span><small>시공 후</small><b>A/S ${asMonths}개월</b></span></div>
+   <div>${ic("wrench")}<span><small>출장비 ${won(TRAVEL_FEE)}</small><b>가격에 포함</b></span></div>
+   <div>${ic("camera")}<span><small>작업 전후</small><b>사진 기록</b></span></div>
+   <div>${ic("shield")}<span><small>추가 비용</small><b>승인 후 진행</b></span></div>
   </div>
  </div>
  <h2 class="sec-title detail-sec">포함 범위</h2>
@@ -391,6 +398,28 @@ function itemDetail(id){
   <li>요청 범위를 넘는 추가 작업 (승인 후 별도 진행)</li></ul></div>
  <div class="warnbar material-warn"><b>⚠ 자재비는 별도입니다</b>
   <p>부품 본품과 소모성 부자재는 현장 상황에 따라 별도 청구됩니다. 금액을 먼저 안내하고 승인받은 뒤 진행합니다.</p></div>
+ <h2 class="sec-title detail-sec">함께 맡기면</h2>
+ <div class="card bundle-card">
+  <table class="detail-table bundle-table">
+   <tr class="bundle-head"><td>항목</td><td>같은 방문일 때<br>추가 금액</td></tr>
+   <tr><td>같은 품목 추가</td><td>품목별 추가 단가 안내</td></tr>
+   <tr><td>두 번째 작업일 때</td><td>${won(bundle2)}</td></tr>
+   <tr><td>세 번째 작업부터</td><td>${won(bundle3)}</td></tr>
+  </table>
+  <p class="detail-note">출장비는 한 번만 들어요. 세 번째 작업부터는 시공비 할인도 들어간 금액이에요. 추가 금액도 부가세·자재비 별도예요.</p>
+ </div>
+ <div class="card quote-card">
+  <h3 class="detail-h">▤ 견적을 먼저 안내드리는 경우</h3>
+  <ul class="scope quote-list">
+   <li>기존 부품이 고착·파손된 경우</li>
+   <li>새로 구멍을 뚫거나 배관을 바꾸는 경우</li>
+   <li>구조 변경이나 높은 곳 작업이 필요한 경우</li>
+  </ul>
+  <p class="detail-note">위 경우, 방문 전 현장 사진으로 최종 견적을 먼저 안내드립니다.<br>
+  <b>예약할 때 확인할 것</b> 제품마다 규격이 달라요. 지금 쓰시는 부품 사진을 보내 주시면 확인해 드려요.</p>
+  <p class="detail-proof"><span>▣ 작업 전·후 사진 제공</span><span>⛨ 추가 비용은 사전 승인 후 진행</span></p>
+  <p class="detail-note">사진은 참고 이미지예요. 실제 제품 사진이나 규격 보증이 아니고, 제품은 실측한 뒤 정해요.</p>
+ </div>
  <h2 class="sec-title detail-sec">가격 구성</h2>
  <div class="card">
   <table class="detail-table">
