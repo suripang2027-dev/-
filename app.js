@@ -299,26 +299,127 @@ function searchPage(q){
  sf.onsubmit=e=>{e.preventDefault();goSearch(qi.value);};
 }
 
+// 품목 상세 보강 정보 — 확정 정책 기준(가격 사전안내·승인 후 진행·작업 전후 사진)
+// 등급·할인율은 고객 화면에 표시하지 않는다.
+const DETAIL_GUIDE = {
+ "전기·조명":{check:["교체할 등기구·전구의 규격(소켓 종류, 크기)을 사진으로 알려주세요","천장 높이와 사다리 사용 가능 여부를 함께 적어주세요","보유한 자재가 있으면 요청 내용에 적어주세요"],
+  caution:"배선 상태가 좋지 않거나 천장 보강이 필요한 경우, 현장 확인 후 금액을 먼저 안내하고 승인받은 뒤 진행합니다."},
+ "수도·배관":{check:["물이 새는 위치와 정도를 사진 3장에 담아주세요","단수(물 잠그기)가 가능한 시간대를 알려주세요","교체할 제품의 규격·모델을 알면 함께 적어주세요"],
+  caution:"배관 부식이나 밸브 고착처럼 현장에서만 확인되는 상태는 작업 전 사진과 함께 안내하고, 추가 비용은 승인 후에만 진행합니다."},
+ "문·잠금장치":{check:["문 전체와 손잡이·경첩 부위를 각각 사진으로 올려주세요","문이 처지거나 걸리는 위치를 적어주세요","교체할 제품의 규격을 알면 함께 적어주세요"],
+  caution:"문틀 변형이 함께 있는 경우 단순 교체만으로 해결되지 않을 수 있어, 현장 확인 후 범위를 먼저 안내합니다."},
+ "벽·바닥·마감":{check:["손상 부위 전체와 가까이 찍은 사진을 함께 올려주세요","손상 크기를 대략이라도 적어주세요(예: 동전 크기)","주변 마감재(벽지·타일 등) 종류를 알려주세요"],
+  caution:"퍼티 보수는 도배·도장 마감이 포함되지 않습니다. 마감까지 원하시면 요청 내용에 적어주시면 범위를 안내합니다."},
+ "주방·생활":{check:["교체 부위 전체와 연결 부위를 사진으로 올려주세요","제품 규격·모델을 알면 함께 적어주세요","싱크대 하부처럼 작업 공간 확보가 필요한 곳은 미리 비워주세요"],
+  caution:"급수·배수 연결 상태에 따라 부자재가 필요할 수 있으며, 자재비는 현장 안내·승인 후 청구됩니다."},
+ "설치·기타":{check:["설치할 벽·바닥 재질(콘크리트, 석고보드 등)을 알려주세요","설치 위치와 주변 공간을 사진으로 올려주세요","보유한 제품이 있으면 규격·모델을 적어주세요"],
+  caution:"벽 재질에 따라 고정 방식이 달라질 수 있어, 안전하게 고정하기 어려운 경우 현장에서 먼저 안내합니다."}
+};
+const DETAIL_STEPS = {
+ bulb:["전원 차단 후 기존 전구 철거","신규 전구 설치","점등 확인과 작업 전후 사진 제공"],
+ "living-light":["전원 차단 후 기존 등기구 철거","신규 등기구 고정·배선 연결","점등 확인과 작업 전후 사진 제공"],
+ "room-light":["전원 차단 후 기존 등기구 철거","신규 등기구 고정·배선 연결","점등 확인과 작업 전후 사진 제공"],
+ "kitchen-light":["전원 차단 후 기존 등기구 철거","신규 등기구 고정·배선 연결","점등 확인과 작업 전후 사진 제공"],
+ "sensor-light":["전원 차단 후 기존 센서등 철거","신규 센서등 설치","감지 작동 확인과 작업 전후 사진 제공"],
+ downlight:["전원 차단 후 기존 다운라이트 철거","신규 다운라이트 2개 설치","점등 확인과 작업 전후 사진 제공"],
+ switch:["전원 차단 후 기존 스위치 철거","신규 스위치 설치·배선 연결","작동 확인과 작업 전후 사진 제공"],
+ outlet:["전원 차단 후 기존 콘센트 철거","신규 콘센트 설치·배선 연결","작동 확인과 작업 전후 사진 제공"],
+ "entrance-light":["전원 차단 후 기존 현관등 철거","신규 현관등 설치","점등 확인과 작업 전후 사진 제공"],
+ toilet:["단수 후 기존 양변기 철거","신규 양변기 설치·급배수 연결","물내림·누수 확인과 작업 전후 사진 제공"],
+ basin:["단수 후 기존 세면대 철거","신규 세면대 설치·급배수 연결","누수·배수 확인과 작업 전후 사진 제공"],
+ "shower-head-hose":["기존 헤드·호스 분리","신규 헤드+호스 연결","수압·누수 확인과 작업 전후 사진 제공"],
+ "shower-faucet":["단수 후 기존 수전 철거","신규 수전 설치·연결","온냉수·누수 확인과 작업 전후 사진 제공"],
+ "basin-faucet":["단수 후 기존 수전 철거","신규 수전 설치·연결","온냉수·누수 확인과 작업 전후 사진 제공"],
+ bidet:["급수 연결과 비데 본체 설치","전원 연결","작동·누수 확인과 작업 전후 사진 제공"],
+ "door-handle":["기존 손잡이 철거","신규 손잡이 설치","여닫힘·잠금 확인과 작업 전후 사진 제공"],
+ "door-leaf":["기존 문짝 분리·철거","신규 문짝 설치·경첩 조정","여닫힘 확인과 작업 전후 사진 제공"],
+ "bath-door":["기존 욕실문 분리·철거","신규 욕실문 설치·경첩 조정","여닫힘 확인과 작업 전후 사진 제공"],
+ "door-closer":["기존 도어클로저 철거","신규 도어클로저 설치","닫힘 속도 조정·확인, 작업 전후 사진 제공"],
+ "door-packing":["기존 고무패킹 제거·표면 정리","신규 패킹 시공","밀착·여닫힘 확인과 작업 전후 사진 제공"],
+ hinge:["문 처짐·걸림 상태 확인","경첩 조정","여닫힘 확인과 작업 전후 사진 제공"],
+ "wall-hole":["구멍 주변 정리","퍼티로 구멍 메움","건조 후 마감 확인과 작업 전후 사진 제공"],
+ "ceiling-repair":["손상 부위 정리","퍼티로 부분보수","건조 후 마감 확인과 작업 전후 사진 제공"],
+ silicone:["기존 실리콘 제거·표면 정리","실리콘 재시공","마감 확인과 작업 전후 사진 제공"],
+ "floor-silicone":["기존 실리콘 제거·표면 정리","바닥 실리콘 재시공","마감 확인과 작업 전후 사진 제공"],
+ "sink-faucet":["단수 후 기존 수전 철거","신규 수전 설치·급수 연결","누수 테스트와 작업 전후 사진 제공"],
+ hood:["기존 후드 철거","신규 후드 설치·연결","작동 확인과 작업 전후 사진 제공"],
+ "drawer-rail":["서랍 분리 후 기존 레일 철거","신규 레일 설치·수평 조정","여닫힘 확인과 작업 전후 사진 제공"],
+ "tv-bracket":["설치 위치·벽 재질 확인","브라켓 고정","TV 거치·수평 확인과 작업 전후 사진 제공"],
+ "safety-handle":["설치 위치·벽 재질 확인","안전손잡이 고정","흔들림 확인과 작업 전후 사진 제공"],
+ "drying-rack":["설치 위치 확인","건조대 설치·고정","작동 확인과 작업 전후 사진 제공"],
+ "anti-tip":["가구·벽 상태 확인","전도방지 장치 고정","고정 상태 확인과 작업 전후 사진 제공"],
+ "smoke-detector":["설치 위치 확인","감지기 설치","작동 확인과 작업 전후 사진 제공"]
+};
+// A/S 기간: 일반 6개월, 누수·실리콘·고정 관련 12개월(확정 정책 기준)
+const AS_12 = ["toilet","basin","shower-head-hose","shower-faucet","basin-faucet","bidet","sink-faucet","silicone","floor-silicone","tv-bracket","safety-handle","drying-rack","anti-tip"];
+
 function itemDetail(id){
  const it=ITEMS.find(i=>i.id===id);
  if(!it){app.innerHTML='<div class="empty">품목을 찾을 수 없습니다.</div>';return;}
  const hero=it.id==="shower-faucet"?ASSETS.faucet:(ITEM_IMG[it.id]?ASSETS[ITEM_IMG[it.id]]:null);
+ const guide=DETAIL_GUIDE[it.cat]||{check:[],caution:""};
+ const steps=DETAIL_STEPS[it.id]||[it.desc,"작업 전후 사진 제공"];
+ const asMonths=AS_12.includes(it.id)?12:6;
+ const related=ITEMS.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4);
  app.innerHTML=`
  <div class="pagehead"><h1><a class="back" href="#/prices/${encodeURIComponent(it.cat)}">‹</a>품목 상세</h1></div>
  ${hero?`<img class="detail-hero" src="${hero}" alt="${esc(it.name)}">`
        :`<div class="detail-hero" style="display:flex;align-items:center;justify-content:center;min-height:240px">${ic(CAT_META[it.cat].icon)}</div>`}
  <p style="margin:18px 0 4px;color:var(--muted);font-weight:700">${esc(it.cat)} &gt; ${esc(it.name)}</p>
  <h2 style="font-size:32px;color:var(--navy);margin:0">${esc(it.name)}</h2>
+ <p style="margin:10px 0 0;color:var(--muted);line-height:1.6">${esc(it.desc)}. 작업 전에 가격을 먼저 안내하고, 추가 비용이 생기면 승인받은 뒤에만 진행합니다.</p>
  <div class="pricecard"><div><small>단위</small><br><b style="font-size:20px;color:var(--navy)">${esc(it.unit)}</b></div>
   <div class="amt"><small>공급가</small> <b>${won(it.price)}</b><br>
   <span class="vatpill">부가세 포함가</span> <span class="vat">${won(vat(it.price))}</span> <small>(부가세 10% 포함)</small></div></div>
+ <div class="card" style="margin-top:14px"><h3 class="detail-h">가격 구성</h3>
+  <table class="detail-table">
+   <tr><td>시공비 (공급가)</td><td>${won(it.price-15000)}</td></tr>
+   <tr><td>출장비 (공급가, 표시 가격에 포함)</td><td>${won(15000)}</td></tr>
+   <tr><td>부가세 10%</td><td>${won(vat(it.price)-it.price)}</td></tr>
+   <tr class="sum"><td>부가세 포함가</td><td>${won(vat(it.price))}</td></tr>
+  </table>
+  <p class="detail-note">출장비는 표시 가격에 포함되어 있어 따로 받지 않습니다. 자재비(부품 본품·소모성 부자재)는 별도이며, 현장에서 안내하고 승인받은 뒤 청구됩니다.</p></div>
+ <h2 class="sec-title" style="font-size:24px">작업 과정</h2>
+ <div class="card"><ol class="steps-list">${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+  <p class="detail-note">작업 전후 사진을 제공해 드립니다. 현장 상태에 따라 순서가 달라질 수 있습니다.</p></div>
  <h2 class="sec-title" style="font-size:24px">포함 범위</h2>
  <div class="card"><ul class="scope" style="margin:0;padding-left:20px">
   <li>${esc(it.desc)}</li>
+  <li>출장비 포함 (같은 방문에서 여러 작업을 맡기면 출장비는 한 번만)</li>
   <li>작업 전후 사진 제공</li>
-  <li>추가 비용은 사전 승인 후 진행</li></ul></div>
- <div class="warnbar"><b>⚠ 자재비는 별도입니다</b>
- <p style="margin:4px 0 0">부품 본품과 소모성 부자재는 현장 상황에 따라 별도 안내·승인 후 청구됩니다.</p></div>
+  <li>추가 비용은 사전 안내·승인 후 진행</li></ul>
+  <h3 class="detail-h" style="margin-top:18px">포함되지 않는 것</h3>
+  <ul class="scope" style="margin:0;padding-left:20px">
+  <li>부품 본품과 소모성 부자재 비용 (자재비 별도)</li>
+  <li>인테리어 같은 대규모 공사</li>
+  <li>요청 범위를 넘는 추가 작업 (승인 후 별도 진행)</li></ul></div>
+ <div class="warnbar"><b>요청 전에 확인해 주세요</b>
+  <ul class="scope" style="margin:8px 0 0;padding-left:20px">${guide.check.map(c=>`<li>${esc(c)}</li>`).join("")}
+  <li>사진 3장과 증상 설명은 요청 시 필수입니다</li></ul>
+  <p style="margin:10px 0 0">${esc(guide.caution)}</p></div>
+ <h2 class="sec-title" style="font-size:24px">묶음·할증 안내</h2>
+ <div class="card"><ul class="scope" style="margin:0;padding-left:20px">
+  <li><b>묶음수리:</b> 같은 방문에서 두 번째 작업부터 출장비가 중복되지 않고, 세 번째 작업부터는 추가 할인이 금액으로 안내됩니다.</li>
+  <li><b>주말·공휴일</b> 방문 10,000원, <b>야간</b>(19시부터 방문 요청) 20,000원, <b>주말 야간</b> 30,000원이 방문당 한 번 추가됩니다. (공급가, 부가세 별도)</li>
+  <li>같은 품목을 여러 개 맡기면 수량에 따른 세부 추가금이 안내됩니다.</li></ul></div>
+ <h2 class="sec-title" style="font-size:24px">A/S·취소 안내</h2>
+ <div class="card"><ul class="scope" style="margin:0;padding-left:20px">
+  <li>이 품목의 A/S 기간은 <b>${asMonths}개월</b>입니다. 원래 시공한 팡맨이 먼저 책임지고 처리합니다.</li>
+  <li>A/S 접수는 문의 게시판의 A/S 문의로 남겨주세요.</li>
+  <li>팡맨 출발 전 취소는 전액 환불됩니다. 출발 후 도착 전 취소 16,500원, 도착 후 취소·노쇼 22,000원(부가세 포함)이 기준입니다.</li></ul></div>
+ <h2 class="sec-title" style="font-size:24px">자주 묻는 질문</h2>
+ <div class="faq">
+  <details><summary>자재를 직접 준비해도 되나요?</summary>
+   <p>보유한 자재가 있으면 요청 내용에 규격·모델을 적어주세요. 현장에서 사용 가능 여부를 확인한 뒤 진행합니다.</p></details>
+  <details><summary>현장 상태가 다르면 가격이 바뀌나요?</summary>
+   <p>표시 가격은 ${esc(it.unit)} 기준입니다. 현장 상태 때문에 추가 작업이 필요하면 금액을 먼저 안내하고 승인받은 뒤에만 진행합니다.</p></details>
+  <details><summary>결제는 언제 하나요?</summary>
+   <p>요청 접수 후 견적 확인·승인 단계에서 결제합니다. 승인 없는 추가 비용은 없습니다.</p></details>
+ </div>
+ ${related.length?`<h2 class="sec-title" style="font-size:24px">같은 카테고리 다른 품목</h2>
+ <div class="card" style="padding:6px 18px">${related.map(r=>`
+  <a class="related-row" href="#/item/${r.id}"><span>${esc(r.name)}<small>${esc(r.unit)}</small></span>
+  <b>${won(r.price)}<small>공급가</small></b><span class="chev">›</span></a>`).join("")}</div>`:""}
  <div class="ctarow"><button class="fav" id="fav">♡<br>찜하기</button>
  <button class="btn" id="add">요청하기 &gt;</button></div>`;
  document.getElementById("add").onclick=()=>{const c=cart();c.push(it.id);setCart(c);location.hash="#/request";};
@@ -437,6 +538,24 @@ function checkout(){
  <div class="totalbar"><b>총 결제 금액<br><small>부가세 포함 · 자재비 별도</small></b>
   <span class="amt">${won(total)}</span></div>
  <p style="color:var(--muted)">ⓘ 최종 금액은 작업 전 팡맨과 확인 후 확정됩니다. 추가 작업은 승인 후 진행합니다.</p>
+ <h2 class="sec-title" style="font-size:24px">요청 내용 확인</h2>
+ <div class="card"><table class="detail-table">
+  <tr><td>작업</td><td>${items.map(i=>esc(i.name)+" ("+esc(i.unit)+")").join("<br>")}</td></tr>
+  <tr><td>희망 방문일</td><td>${esc(draft.date||"-")}</td></tr>
+  <tr><td>주소</td><td>${esc(draft.addr||"-")}</td></tr>
+  ${draft.desc?`<tr><td>증상 설명</td><td>${esc(draft.desc)}</td></tr>`:""}
+  <tr><td>자재비</td><td>별도 (현장 안내·승인 후 청구)</td></tr>
+ </table></div>
+ <h2 class="sec-title" style="font-size:24px">진행 순서</h2>
+ <div class="card"><ol class="steps-list">
+  <li>요청 접수 후 알맞은 팡맨을 배정합니다</li>
+  <li>견적을 확인하고 승인하면 결제가 진행됩니다</li>
+  <li>팡맨이 방문해 작업하고, 추가 작업은 승인 후에만 진행합니다</li>
+  <li>작업 전후 사진으로 결과를 확인합니다</li></ol></div>
+ <h2 class="sec-title" style="font-size:24px">취소·A/S 안내</h2>
+ <div class="card"><ul class="scope" style="margin:0;padding-left:20px">
+  <li>팡맨 출발 전 취소는 전액 환불됩니다. 출발 후 도착 전 취소 16,500원, 도착 후 취소·노쇼 22,000원(부가세 포함)이 기준입니다.</li>
+  <li>A/S는 일반 6개월, 누수·실리콘·고정 관련은 12개월이며 원래 시공한 팡맨이 먼저 책임집니다. 접수는 문의 게시판 A/S 문의로 남겨주세요.</li></ul></div>
  <h2 class="sec-title" style="font-size:24px">약관 동의</h2>
  <div class="card">
   <label class="agree"><input type="checkbox" id="agreeAll"> <b>전체 동의</b></label>

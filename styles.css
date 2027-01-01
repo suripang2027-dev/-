@@ -417,3 +417,19 @@ h1,h2,h3,.bundle p,.hero .sub{word-break:keep-all}
  .hero .sub{font-size:14px;max-width:66%}
  .bundle p{font-size:13.5px;max-width:62%}
 }
+
+/* 품목 상세·최종 확인 보강 (v4-20270101-9) */
+.detail-h{color:var(--navy);font-size:18px;margin:0 0 12px}
+.detail-table{width:100%;border-collapse:collapse}
+.detail-table td{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:top}
+.detail-table td:last-child{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap}
+.detail-table tr.sum td{border-bottom:none;font-size:17px}
+.detail-note{color:var(--muted);line-height:1.6;margin:12px 0 0}
+.steps-list{margin:0;padding-left:22px}
+.steps-list li{margin:10px 0;line-height:1.55}
+.related-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.related-row:last-child{border-bottom:none}
+.related-row span:first-child{font-weight:700;color:var(--navy)}
+.related-row small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.related-row b{margin-left:auto;text-align:right;color:var(--navy);white-space:nowrap}
+.related-row b small{text-align:right}
